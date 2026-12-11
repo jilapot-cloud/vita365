@@ -40,6 +40,15 @@ function config(){
  return {site:safe(target.site),relay:safe(target.relay)};
 }
 export const isConfigured=()=>!!config();
+function validateCommandUrl(address){
+ if(typeof address!=='string')return null;
+ try{
+  const u=new URL(address);
+  if(u.origin!=='https://chatgpt.com'||u.pathname!=='/dots'||u.username||u.password||u.hash||
+    [...u.searchParams.keys()].length!==1||!/^[A-Za-z0-9][A-Za-z0-9_~-]{12,160}$/.test(u.searchParams.get('id')??''))return null;
+  return u.href;
+ }catch{return null}
+}
 const empty=()=>({...heading,plan:[],actual:[],actions:[],knownDays:[],dayTypes:{}});
 const summary=s=>s.days+' วัน · '+s.activities+' รายการ · ตามแผน '+s.planMinutes+' นาที · ทำจริง '+s.actualMinutes+' นาที';
 function download(snapshot,name){
@@ -48,9 +57,9 @@ function download(snapshot,name){
  link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 export function connection(callback){
- let record=null,data=null,status='ยังไม่ได้เชื่อมตาราง',mode='local',pending=null,inflight=null,failedOperation=null;
+ let record=null,data=null,status='ยังไม่ได้เชื่อมตาราง',mode='local',pending=null,inflight=null,failedOperation=null,commandUrl=null;
  const repaint=()=>callback({mode,status,version:data?.version,
-   cycles:data&&projectCycles(data.snapshot),dayTypes:data?.snapshot.dayTypes,actual:data?.snapshot.actual??[],commandLanding:record&&target?.site?new URL('/open-deengam',target.site).href:null});
+   cycles:data&&projectCycles(data.snapshot),dayTypes:data?.snapshot.dayTypes,actual:data?.snapshot.actual??[],commandUrl:mode==='linked'?commandUrl:null});
  async function send(input){
   if(!record||!config()||record.relay!==config().relay||record.site!==config().site)throw Error('ปลายทางเปลี่ยน · กรุณาถอนการเชื่อมในเครื่องก่อนตั้งใหม่');
   const envelope=await signDevice(record,JSON.stringify(input));
@@ -70,15 +79,21 @@ export function connection(callback){
  }
  async function accept(result){
   if(data&&data.version>result.version)return;
-  data=result;mode='linked';status='เชื่อมตารางแล้ว · ตรวจล่าสุด '+new Intl.DateTimeFormat('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format();
+  const {commandUrl:discard,...cacheable}=result;
+  data=cacheable;mode='linked';status='เชื่อมตารางแล้ว · ตรวจล่าสุด '+new Intl.DateTimeFormat('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format();
   localStorage.setItem(marker,'linked');
-  try{await setRecord({...record,last:result})}catch{status+=' · แคชออฟไลน์บันทึกไม่สำเร็จ'}
+  try{await setRecord({...record,last:cacheable})}catch{status+=' · แคชออฟไลน์บันทึกไม่สำเร็จ'}
  }
  async function pull(){
   if(!record||inflight)return;
   inflight=(async()=>{
-   try{await accept(await send({op:'snapshot'}))}
+   try{
+    const result=await send({op:'snapshot'});
+    commandUrl=validateCommandUrl(result.commandUrl);
+    await accept(result);
+   }
    catch(error){
+    commandUrl=null;
     mode=mode==='pairing'?'pairing':'offline';
     status=(mode==='pairing'?'รออนุญาตเครื่อง · ':'อ่านจากแคช · ')+error.message;
    }
@@ -106,7 +121,7 @@ export function connection(callback){
  async function disconnect(){
   if(inflight)throw Error('รอการอ่านหรือบันทึกครั้งปัจจุบันก่อน');
   await setRecord(null);
-  record=null;data=null;mode='local';pending=null;failedOperation=null;
+  record=null;data=null;commandUrl=null;mode='local';pending=null;failedOperation=null;
   localStorage.removeItem(marker);
   status='กลับมาใช้ตารางเดิมในเครื่องแล้ว';repaint();
  }

@@ -68,6 +68,16 @@ function bangkokParts(d){return Object.fromEntries(new Intl.DateTimeFormat('en-G
 function bangkokDay(d){const p=bangkokParts(d);return [p.year,p.month,p.day].join('-')}
 function appMinutes(d){if(!usesRemoteSchedule())return d.getHours()*60+d.getMinutes();const p=bangkokParts(d);return Number(p.hour)*60+Number(p.minute)}
 function displayDayTypes(){return usesRemoteSchedule()?kinds:store.dayTypes}
+function commandHelp(){
+ let help=el('deengamHelp');
+ if(!help){
+  help=document.createElement('dialog');help.id='deengamHelp';help.setAttribute('aria-labelledby','deengamHelpTitle');
+  help.style.cssText='width:min(85vw,360px);max-width:calc(100vw - 32px);box-sizing:border-box;color:#eefaff;background:#102531;border:1px solid #335866;border-radius:16px;padding:18px;line-height:1.5';
+  help.innerHTML='<h2 id="deengamHelpTitle" style="margin:0;font-size:18px">สั่งดีงาม</h2><p>ถ้ายังเปิดจากปุ่มนี้ไม่ได้ ให้เปิดแอป ChatGPT แล้วเลือกแชตดีงามได้เลย</p><form method="dialog"><button style="min-height:44px;color:#eefaff;background:#1b4451;border:1px solid #417080;border-radius:10px;padding:0 12px;font:inherit">กลับตาราง</button></form>';
+  document.body.append(help);
+ }
+ if(!help.open)help.showModal();
+}
 function applyConnection(state){
  const liveStatus=el('connectNoiporStatus');
  if(liveStatus){
@@ -79,12 +89,14 @@ function applyConnection(state){
  const remote=['linked','offline'].includes(state.mode);
  const action=el('connectNoiporHome'),actionLabel=el('deengamActionLabel');
  if(action&&actionLabel){
-  let route=null;
-  if(remote&&state.commandLanding){
-   try{const u=new URL(state.commandLanding);if(u.origin==='https://noipor-private-schedule.jilapot.chatgpt.site'&&u.pathname==='/open-deengam'&&!u.search&&!u.hash)route=u}catch{}
-  }
-  if(route){action.href=route.href;action.target='_blank';action.rel='noopener noreferrer';action.dataset.chatReady='yes';actionLabel.textContent='สั่งดีงาม';action.setAttribute('aria-label','เปิดแชตดีงามเพื่อสั่งงาน');}
-  else{action.href='#';action.removeAttribute('target');action.removeAttribute('rel');delete action.dataset.chatReady;actionLabel.textContent='เชื่อมดีงาม';action.setAttribute('aria-label','เชื่อมดีงามกับตารางนี้');}
+  const route=remote?state.commandUrl:null;
+  action.href=route||'#';
+  action.removeAttribute('target');
+  if(route){action.rel='noreferrer';action.referrerPolicy='no-referrer';}
+  else{action.removeAttribute('rel');action.removeAttribute('referrerpolicy');}
+  action.dataset.chatMode=route?'direct':remote?'help':'connect';
+  actionLabel.textContent=remote?'สั่งดีงาม':'เชื่อมดีงาม';
+  action.setAttribute('aria-label',remote?'เปิดแชตดีงามเพื่อสั่งงาน':'เชื่อมดีงามกับตารางนี้');
  }
  const changed=linkedView!==remote||linkVersion!==state.version;
  linkedView=remote;linkPending=false;
@@ -106,7 +118,7 @@ function hydrateScheduleLink(){
     quick.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;margin-right:6px;padding:0 8px;border:1px solid #335866;border-radius:12px;color:#eefaff;text-decoration:none;font-weight:700;white-space:nowrap;font-size:13px';
     const avatar=document.createElement('img');avatar.src='./assets/deengam-avatar.png';avatar.alt='';avatar.width=27;avatar.height=27;avatar.decoding='async';avatar.style.objectFit='contain';
     const label=document.createElement('span');label.id='deengamActionLabel';label.textContent='เชื่อมดีงาม';quick.append(avatar,label);
-    quick.onclick=(event)=>{if(quick.dataset.chatReady==='yes')return;event.preventDefault();tab='settings';if(!cycleDraft||cycleDraft.date!==date)cycleDraft=fixedDraft(date);mode49='backup';draw();root.scrollTop=0;el('connectNoiporPanel')?.scrollIntoView({block:'start'})};
+    quick.onclick=(event)=>{if(quick.dataset.chatMode==='direct')return;event.preventDefault();if(quick.dataset.chatMode==='help'){commandHelp();return;}tab='settings';if(!cycleDraft||cycleDraft.date!==date)cycleDraft=fixedDraft(date);mode49='backup';draw();root.scrollTop=0;el('connectNoiporPanel')?.scrollIntoView({block:'start'})};
     el('lToday').before(quick);
     const liveStatus=document.createElement('div');liveStatus.id='connectNoiporStatus';liveStatus.setAttribute('role','status');
     liveStatus.style.cssText='padding:3px 12px 5px;font-size:13px;line-height:1.25;color:#c7d9e2';
