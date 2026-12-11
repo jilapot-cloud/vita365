@@ -127,14 +127,15 @@ export function connection(callback){
  function panel(mount,actions){
   const box=document.createElement('section');
   box.className='tile';
-  box.innerHTML=`<b>เชื่อมตารางกับ VITA</b><p role="status"></p>
+  box.innerHTML=`<b>เชื่อมน้อยพอกับดีงาม</b><p role="status"></p>
+  <button class="primary" type="button" data-sync="pair">เชื่อม iPhone เครื่องนี้</button><a data-sync="allow" target="_blank" rel="noopener" hidden>เปิดหน้าอนุญาต</a>
+  <button class="primary" type="button" data-sync="pull" hidden>ตรวจสถานะการเชื่อม</button>
+  <details style="margin-top:12px"><summary>สำรองหรือนำเข้าตาราง (ไม่บังคับ)</summary>
   <button type="button" data-sync="backup">สำรองข้อมูลเดิมในเครื่อง</button>
   <label style="display:block">ตรวจไฟล์สำรองตาราง<input type="file" accept=".json,application/json"></label>
   <p data-sync="review"></p><details data-sync="details" hidden><summary>ดูชื่อกิจกรรมที่จะส่ง</summary><ul></ul></details><button type="button" data-sync="import" hidden>ยืนยันนำเข้าเฉพาะตาราง</button>
-  <button type="button" data-sync="pair">เตรียมเชื่อมเครื่อง</button><a data-sync="allow" target="_blank" rel="noopener" hidden>เปิดหน้าอนุญาตใน Safari</a>
-  <button type="button" data-sync="pull" hidden>ตรวจสถานะการเชื่อม</button>
   <button type="button" data-sync="export" hidden>ดาวน์โหลดตารางที่เชื่อม</button>
-  <button type="button" data-sync="leave" hidden>กลับไปใช้ตารางเดิมในเครื่อง</button>`;
+  <button type="button" data-sync="leave" hidden>กลับไปใช้ตารางเดิมในเครื่อง</button></details>`;
   mount.append(box);
   const control=name=>box.querySelector('[data-sync="'+name+'"]');
   const note=box.querySelector('[role=status]');
@@ -163,18 +164,22 @@ export function connection(callback){
   control('pair').hidden=!!record;
   control('pair').disabled=!config();
   control('pair').onclick=async()=>{
+   control('pair').disabled=true;
    try {
     const original=summarize(readR086(actions.localBackup()).snapshot);
     if((original.planMinutes||original.actualMinutes)&&!confirm('หลังเชื่อม หน้าปัดจะแสดงตารางส่วนตัว รายการเดิมยังอยู่ในเครื่อง ไม่มีการย้ายข้อมูล กดกลับไปใช้ตารางเดิมได้ ต้องการเชื่อมหรือไม่?'))return;
     await pair();
    }catch(error){note.textContent=error.message}
+   finally{if(!record)control('pair').disabled=!config()}
   };
-  control('pull').hidden=!record;
+  control('pull').hidden=!record||mode==='pairing';
   control('pull').onclick=pull;
   control('allow').hidden=!record||mode!=='pairing';
   if(record&&config()?.site===record.site){
    control('allow').href=record.site+'/device/connect#publicKey='+record.publicKey;
    control('allow').textContent='เปิดหน้าอนุญาต · รหัส '+record.id.slice(0,12);
+   control('allow').style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #51e2cf;border-radius:12px;color:#51e2cf;text-decoration:none';
+   if(control('allow').hidden)control('allow').style.display='none';
   }
   control('export').hidden=!data;
   control('export').onclick=()=>download(data.snapshot,'VITA365-schedule.json');
