@@ -69,6 +69,13 @@ function bangkokDay(d){const p=bangkokParts(d);return [p.year,p.month,p.day].joi
 function appMinutes(d){if(!usesRemoteSchedule())return d.getHours()*60+d.getMinutes();const p=bangkokParts(d);return Number(p.hour)*60+Number(p.minute)}
 function displayDayTypes(){return usesRemoteSchedule()?kinds:store.dayTypes}
 function applyConnection(state){
+ const liveStatus=el('connectNoiporStatus');
+ if(liveStatus){
+  const color=state.mode==='linked'?'#51e2cf':state.mode==='pairing'?'#f7c766':'#c7d9e2';
+  const label=state.mode==='linked'?state.status:state.mode==='pairing'?'รออนุญาตเครื่อง · กด เชื่อมดีงาม':state.mode==='offline'?(Number.isInteger(state.version)?'ยังซิงก์ไม่ได้ · แสดงตารางล่าสุด':'ยังซิงก์ไม่ได้ · จะลองใหม่เมื่อออนไลน์'):(state.status==='ยังไม่ได้เชื่อมตาราง'?'ยังไม่เชื่อม · กด เชื่อมดีงาม':state.status);
+  liveStatus.style.color=color;
+  if(liveStatus.textContent!==label)liveStatus.textContent=label;
+ }
  const remote=['linked','offline'].includes(state.mode);
  const changed=linkedView!==remote||linkVersion!==state.version;
  linkedView=remote;linkPending=false;
@@ -91,6 +98,9 @@ function hydrateScheduleLink(){
     quick.style.marginRight='6px';
     quick.onclick=()=>{tab='settings';mode49='backup';cycleDraft=null;draw();root.scrollTop=0;el('connectNoiporPanel')?.scrollIntoView({block:'start'})};
     el('lToday').before(quick);
+    const liveStatus=document.createElement('div');liveStatus.id='connectNoiporStatus';liveStatus.setAttribute('role','status');
+    liveStatus.style.cssText='padding:3px 12px 5px;font-size:13px;line-height:1.25;color:#c7d9e2';
+    liveStatus.textContent='กำลังตรวจการเชื่อม…';el('lPage').before(liveStatus);
   }
   scheduleLink=module.connection(applyConnection);
   scheduleLink.init();
