@@ -96,7 +96,7 @@ function hydrateScheduleLink(){
     quick.textContent='เชื่อมดีงาม';
     quick.ariaLabel='เชื่อมดีงามกับตารางนี้';
     quick.style.marginRight='6px';
-    quick.onclick=()=>{tab='settings';mode49='backup';cycleDraft=null;draw();root.scrollTop=0;el('connectNoiporPanel')?.scrollIntoView({block:'start'})};
+    quick.onclick=()=>{tab='settings';if(!cycleDraft||cycleDraft.date!==date)cycleDraft=fixedDraft(date);mode49='backup';draw();root.scrollTop=0;el('connectNoiporPanel')?.scrollIntoView({block:'start'})};
     el('lToday').before(quick);
     const liveStatus=document.createElement('div');liveStatus.id='connectNoiporStatus';liveStatus.setAttribute('role','status');
     liveStatus.style.cssText='padding:3px 12px 5px;font-size:13px;line-height:1.25;color:#c7d9e2';
