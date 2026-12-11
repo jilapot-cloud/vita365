@@ -50,7 +50,7 @@ function download(snapshot,name){
 export function connection(callback){
  let record=null,data=null,status='ยังไม่ได้เชื่อมตาราง',mode='local',pending=null,inflight=null,failedOperation=null;
  const repaint=()=>callback({mode,status,version:data?.version,
-   cycles:data&&projectCycles(data.snapshot),dayTypes:data?.snapshot.dayTypes,actual:data?.snapshot.actual??[],commandUrl:data?.commandUrl??null});
+   cycles:data&&projectCycles(data.snapshot),dayTypes:data?.snapshot.dayTypes,actual:data?.snapshot.actual??[],commandLanding:record&&target?.site?new URL('/open-deengam',target.site).href:null});
  async function send(input){
   if(!record||!config()||record.relay!==config().relay||record.site!==config().site)throw Error('ปลายทางเปลี่ยน · กรุณาถอนการเชื่อมในเครื่องก่อนตั้งใหม่');
   const envelope=await signDevice(record,JSON.stringify(input));
