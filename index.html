@@ -58,7 +58,70 @@ html,body{background:#030b13;color:#eafaff;color-scheme:dark}#life31{background:
 #life31 .page[data-view=watch] .wx58.walk78{gap:2px;min-height:36px;padding:0;bottom:0}
 #life31 .page[data-view=watch] .walk78.bl{left:4px}#life31 .page[data-view=watch] .walk78.br{right:4px}
 @media(max-height:700px){#life31 .page[data-view=watch] .wx58:not(.walk78){gap:2px;width:59px}#life31 .page[data-view=watch] .wx58:not(.walk78) b{font-size:13px}#life31 .page[data-view=watch] .wx58:not(.walk78) small{font-size:9px}#life31 .page[data-view=watch] .wx58 .sym58{height:18px;font-size:16px}#life31 .page[data-view=watch] .sunIcon81 svg{width:19px;height:19px}#life31 .page[data-view=watch] .wx58.lowerL80,#life31 .page[data-view=watch] .wx58.lowerR80{bottom:37px}#life31 .page[data-view=watch] .wx58.walk78{min-height:32px}}
-</style></head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R086</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
+</style><style>
+#npModal{width:min(92vw,390px);max-width:calc(100% - 24px);max-height:calc(100dvh - 30px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;border:1px solid #54858e;border-radius:19px;background:#102a37;color:#eefbff;padding:14px 16px;font:600 16px/1.45 system-ui,sans-serif;box-shadow:0 15px 70px #01090dba}
+#npModal::backdrop{background:#040e16a5}
+#npModal *{box-sizing:border-box}
+#npModal .npModalHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;background:transparent}
+#npModal h2{font:850 20px/1.25 system-ui,sans-serif;margin:0}
+#npModal #npClose{min-width:40px;min-height:40px;border-radius:50%;padding:0;font-size:22px}
+#npModal input,#npModal button,#npModal select{font:inherit;background:#0d2431;border:1px solid #4c7584;color:#effaff;border-radius:9px;padding:7px 9px;min-height:43px}
+#npModal input:focus-visible,#npModal select:focus-visible,#npModal button:focus-visible{outline:2px solid #b1ffee;outline-offset:2px}
+#npModal input,#npModal select{width:100%;min-width:0}
+#npModal label{display:grid;gap:3px;margin-bottom:7px;font-size:14px}
+#npModal .npFormSplit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#npModal .npPrimary{margin:7px 0;width:100%;background:#79e7d2;border-color:#99fae3;color:#092c2b;font-weight:850}
+#npModal .npHint,#npModal small{font-size:13px;color:#b2ccd8}
+#npModal .npHint{margin:4px 0 8px}
+#npModal .npError{font-size:13px;color:#ffb1bf;margin:4px 0}
+#npModal .npError:empty{display:none}
+#npModal .npGapRow{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;margin:5px 0;min-height:44px}
+#npModal button[aria-pressed=true]{color:#b8ffe7;border-color:#7bd9c6;background:#214943}
+#npModal .npDemoDial{width:min(100%,218px);display:block;margin:4px auto}
+#npModal .npDemoRow{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+#npModal .npDemoRow i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.npStatus:not(:empty){position:fixed;bottom:64px;left:50%;translate:-50% 0;width:max-content;max-width:90vw;border:1px solid #586f7e;border-radius:9px;padding:7px 9px;background:#103445;color:#e1fff7;z-index:5;font-size:13px;pointer-events:none}
+#life31 .npPower{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:#0a212c;border:1px solid #345562;border-radius:9px;box-shadow:inset 2px 3px 7px #06131c;padding:5px 7px;color:#d9f4f8;font-size:13px}
+#life31 .npPower small{font-size:11px;color:#a8c5d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#life31 .npPower span{display:flex;align-items:center;gap:5px;color:#9cf4d4}
+#life31 .npPower i{display:inline-block;width:23px;height:10px;border:1px solid #63a89b;border-radius:3px;background:linear-gradient(to right,#67dcb4 var(--npPercent),transparent var(--npPercent));position:relative}
+#life31 .npPower i::after{content:"";position:absolute;width:2px;height:4px;right:-4px;top:2px;background:#63a89b;border-radius:1px}
+#life31 .npSmartActions{display:flex;align-items:center;gap:4px}
+#life31 .npSmartActions button{min-height:33px;padding:3px 6px;border-radius:8px;font-size:11px;white-space:nowrap}
+#life31 #npSample{min-height:34px;font-size:11px;padding:4px 6px}
+#life31 .npBottomActions{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#life31 .npBottomActions button{font-size:11px;color:#b5e4e8;min-height:32px;padding:4px 7px}
+#life31 .watch58 [data-np-free-petal]{cursor:pointer}
+#life31 .watch58 [data-np-free-petal]:hover path,#life31 .watch58 [data-np-free-petal]:focus-visible path{stroke:#a3f6e8;stroke-width:1.3}
+#life31 .npActiveWrap{position:relative;display:grid;min-width:0}
+#life31 .npActiveWrap .monitor{width:100%;min-height:100%;padding-top:29px;border-radius:12px;background:#183541}
+#life31 .npActiveWrap[data-confirmed=true] .monitor{background:#102632;border-color:#568878;box-shadow:inset 3px 4px 8px #06131b}
+#life31 .npActiveWrap .npLamp{position:absolute;top:2px;left:3px;right:3px;min-height:24px;padding:2px 3px 1px;display:flex;align-items:center;justify-content:center;gap:5px;border:none;background:transparent;color:#c3eee1;border-radius:8px;font-size:10px;line-height:1.1}
+#life31 .npActiveWrap .npLamp i{width:7px;height:7px;border-radius:50%;background:#41e0aa;box-shadow:0 0 7px #41e0aa8f;flex:none}
+#life31 .npActiveWrap .npLamp[aria-pressed=true]{color:#a0ffdd;font-weight:850}
+#life31 .npCalHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#life31 .npCalHead h2{margin:0}
+#life31 .npCalHead button{background:#70e2cd;color:#0e2a2b;border-color:#8cedda;font-weight:800}
+#life31 .npUpcoming{border-color:#44756f;padding:7px 10px}
+#life31 .npUpcoming h3{margin:0 0 4px;font-size:16px;color:#b7f7da}
+#life31 .npUpcoming .npAppointment,#npModal .npAppointment{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;min-height:39px;padding:4px 7px;margin:3px 0;border:1px solid #385260;border-radius:9px;background:#0f2a36;font-size:13px}
+#life31 .npUpcoming .npAppointment.npNext{background:#19433f;border-color:#64a898}
+#life31 .npAppointment time,#npModal .npAppointment time{font-size:11px;color:#bce8dc}
+#life31 .npAppointment b,#npModal .npAppointment b{overflow-wrap:anywhere}
+#life31 .npAppointment small,#npModal .npAppointment small{color:#b5d2de;font-size:11px;white-space:nowrap}
+#life31 .npAppointment time{border-right:1px solid #527064}
+#life31 .cal button[data-date]{position:relative}
+#life31 .npMark{position:absolute;right:3px;bottom:4px;border:1px solid #ffd089;color:#ffd089;background:#392b1c;border-radius:3px;padding:0 2px;min-width:9px;line-height:10px;font-size:9px;font-weight:800;font-style:normal}
+#life31 .npMark:empty{width:9px;height:8px;padding:0}
+#life31 .npMark:empty::before{content:"";display:block;border-top:1px solid #ffd089;margin-top:2px}
+#life31 .npCalHint{font-size:11px;color:#afd5d9}
+#life31 .npStat small{display:block;font-size:12px;color:#b3d2dd}
+@media(max-width:375px){#life31 .npSmartActions button{font-size:10px;padding-inline:4px}#life31 .npPower{gap:5px;font-size:12px}#life31 .npPower small{font-size:10px}}
+#life31 .page[data-view=watch] .npActiveWrap .monitor{padding-top:27px;gap:2px}
+#life31 .page[data-view=watch] .npActiveWrap .npLamp{min-height:25px;top:1px}
+#life31 .page[data-view=watch] .npSmartActions [data-np-freelist]{min-height:38px}
+</style>
+</head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R087</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
 (()=>{const el=id=>document.getElementById(id), root=el('lPage'), localDay=d=>usesRemoteSchedule()?bangkokDay(d):[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'), nowDate=()=>localDay(new Date()), add=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*86400000).toISOString().slice(0,10), minute=x=>{let [h,m]=x.split(':').map(Number);return h*60+m}, fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), colors=['#38bdf8','#51e2af','#f59e42','#f59e42','#e7b858','#f08b9a','#e88c55','#e78ae9','#7b9ef9','#c6dc69','#ff796c','#24c7c9'], labels=['ทำงาน','นอน','เดินทางไป','เดินทางกลับ','กิจวัตร','ดูแลตัวเอง','ธุระ','กิจกรรม 1','กิจกรรม 2','กิจกรรม 3','กิจกรรม 4','กิจกรรม 5'], starts=['09:00','23:00','08:00','17:00','07:00','18:00','19:00','20:00','20:30','21:00','21:30','22:00'], ends=['17:00','07:00','09:00','18:00','08:00','19:00','20:00','20:30','21:00','21:30','22:00','22:30'];let data=store.life31||{},repeat=store.lifeRepeat36||null,date=nowDate(),tab='watch',page=0,edit=-1,period=7,draft=null;let cycles=store.cycles46||{},cycleDraft=null,cycleEdit=-1;
 let scheduleLink=null,linkedView=false,linkVersion=null,linkPending=false,connectedActual=[];
 try{linkPending=localStorage.getItem('vita365-connected-r086')==='linked'}catch{}
@@ -298,7 +361,218 @@ function walkReport78(){
  const steps=daily.reduce((t,x)=>t+x.steps,0);
  return `<section class="tile walkReport78"><b style="color:${WALK78}">WALK REPORT · ${period} วัน</b><div class="tiles">${[["ระยะทาง",(m/1000).toFixed(2)+' กม.'],[appleDays.length?'จำนวนก้าว':'ก้าวโดยประมาณ',steps.toLocaleString()],['เวลาเดินรวม',Math.floor(sec/3600)+':'+String(Math.floor(sec%3600/60)).padStart(2,'0')+' ชม.'],['พลังงานโดยประมาณ',Math.round(logs.reduce((t,x)=>t+(Number.isFinite(x.kcal)?x.kcal:(Number(x.meters)||0)/1000*35),0))+' kcal']].map(([n,v])=>`<div class="tile"><small>${n}</small><b style="color:${WALK78}">${v}</b></div>`).join('')}</div><small>${days.length} วันที่มีข้อมูลเดิน · พลังงานประมาณจากน้ำหนักขณะบันทึก (หากไม่มี ใช้ 35 kcal/กม.) ไม่ใช่ค่าที่วัดจริง</small><details style="margin-top:8px"><summary>รายวัน</summary>${daily.map(d=>`<div class="line"><small>${d.date}</small><small>${(d.meters/1000).toFixed(2)} กม. · ${d.steps.toLocaleString()} ก้าว${d.apple?' · Apple Health':''}</small></div>`).join('')||'<small>ยังไม่มีข้อมูล</small>'}</details><details style="margin-top:8px"><summary>วิธีคำนวณและข้อจำกัด</summary><p>ระยะทาง: รวมระยะระหว่างพิกัด GPS (Haversine) รับความแม่นยำไม่เกิน 30 ม. กรองระยะสั้นตามความคลาดเคลื่อนและความเร็วเกิน 3.5 ม./วินาที</p><p>หากนำเข้ายอด Apple Health ระบบใช้ยอดนั้นสำหรับวันดังกล่าว ส่วนระยะทาง เวลาเดิน และพลังงานยังคำนวณจาก GPS</p><p>ก้าวประมาณ = ระยะทางเมตร ÷ (ส่วนสูงซม. × 0.00415) โดยใช้ส่วนสูงขณะบันทึกแต่ละรอบ</p><p>เวลาเดิน: รวมช่วงระหว่างพิกัดที่ยืนยันการเคลื่อนที่ ไม่รวมช่วงรอสัญญาณหรือหยุดนิ่ง อาจนับต่ำกว่าจริง</p><p>พลังงานจากการเดินโดยประมาณ = ระยะทาง กม. × น้ำหนัก กก. × 0.5 kcal/กก./กม. เป็นสมมติฐานหยาบสำหรับการเดินทั่วไป ไม่รวมพลังงานพื้นฐาน ไม่ปรับตามความชันหรือความเร็ว หากไม่มีน้ำหนักหรือเป็นข้อมูลเดิม ใช้ 35 kcal/กม. การเปลี่ยนน้ำหนักไม่คำนวณประวัติย้อนหลังใหม่ อายุและเพศเก็บไว้สำหรับการวิเคราะห์สุขภาพในอนาคต ยังไม่ใช้ในสูตรเดิน</p><p>วงนอก 1 รอบ = 1 กม. สะสมตามวันปฏิทินของเครื่อง บันทึกทุกระยะที่ผ่านการกรอง เมื่อถึงเที่ยงคืนเริ่มยอดวันใหม่โดยไม่ลบประวัติ ตรวจจับต่อเมื่อเปิดเว็บและอนุญาต GPS หากหยุดเดิน 2 นาทีจะพักนับ และ 5 นาทีจะเข้าสู่สถานะรอเดินใหม่</p><p>ใช้กลางแจ้งและเปิดหน้าจอไว้ GPS อาจคลาดเคลื่อนหรือหยุดเมื่อปิดเว็บ รายงานรวมตามวันในช่วงที่เลือก ข้อมูลก่อน R084 ยังนับตามวันที่เริ่มเดินเดิม</p></details></section>`}
 
-let scrollHold69=0;for(const ev of ['touchstart','touchmove','touchend','pointerdown','wheel','scroll'])root.addEventListener(ev,e=>{if(e.target.closest?.('.legend,.wxmeta58'))scrollHold69=Date.now()+1600},{passive:true,capture:true});function watch(){let saved69=['.legend','.wxmeta58'].map(q=>root.querySelector(q)?.scrollLeft||0);let d=new Date(),live=date===localDay(d),m=calc(date,live),n=appMinutes(d),cur=live?calc(date,false).slots[n]||[]:[],active=cur[0],next=m.a.find(p=>p.s>n),w=m.a.find(p=>p.i===0&&p.e>n),sl=m.a.find(p=>p.i===1&&p.e>n),remain=m.slots.slice(n).filter(x=>!x.length).length;let svg='<defs><radialGradient id="lface"><stop stop-color="#123c4c"/><stop offset="1" stop-color="#06131e"/></radialGradient><linearGradient id="rim56" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ef1ff"/><stop offset=".35" stop-color="#173d53"/><stop offset=".72" stop-color="#1b5067"/><stop offset="1" stop-color="#60ecfa"/></linearGradient></defs><circle cx="170" cy="170" r="166" fill="#071723" stroke="url(#rim56)" stroke-width="1.5"/><circle cx="170" cy="170" r="142" fill="none" stroke="#285367"/><circle cx="170" cy="170" r="114" fill="none" stroke="#304453" stroke-width="43"/><circle cx="170" cy="170" r="89" fill="url(#lface)" stroke="#45b9c8" stroke-width="1.5"/>' ;for(let i=0;i<120;i++){let a=i*Math.PI/60;svg+=`<line x1="${170+145*Math.sin(a)}" y1="${170-145*Math.cos(a)}" x2="${170+(i%5?142:138)*Math.sin(a)}" y2="${170-(i%5?142:138)*Math.cos(a)}" stroke="${i%5?'#36566c':'#c3d7e4'}"/>`}for(let p of ringRuns(m.slots))svg+=arc(p.s,p.e,p.c);svg+=marks60(m.slots);for(let h of [0,3,6,9,12,15,18,21]){let a=h*Math.PI/12;svg+=`<text x="${170+157*Math.sin(a)}" y="${174-157*Math.cos(a)}" fill="#d9f4ff" font-size="13" font-weight="600" text-anchor="middle">${String(h).padStart(2,'0')}</text>`}if(live){let a=n/1440*Math.PI*2;svg+=`<line x1="${170+108*Math.sin(a)}" y1="${170-108*Math.cos(a)}" x2="${170+158*Math.sin(a)}" y2="${170-158*Math.cos(a)}" stroke="white" stroke-width="3"/><circle cx="${170+158*Math.sin(a)}" cy="${170-158*Math.cos(a)}" r="4" fill="white"/>`}let status=live?(cur.length>1?'เวลาทับซ้อน':active?active.n:hasPlan(date)?'เวลายังไม่ได้จัดสรร':'ยังไม่มีแผน'):'แผนวันที่เลือก';if(active)svg+=`<g transform="translate(160 99) scale(.83)" fill="none" stroke="${active.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon60(active.n,active.i)}</g>`;svg+=`<text x="170" y="130" fill="#91b0c9" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="2">LIFE WATCH</text><text x="170" y="181" fill="#f2faff" font-size="49" font-weight="900" text-anchor="middle">${live?fmt(n):'24H'}</text><text x="170" y="207" fill="${active?.c||'#51e2af'}" font-size="14" font-weight="700" text-anchor="middle">${esc(status.length>23?status.slice(0,22)+"…":status)}</text>`;svg+=walkRing78();let seq=timeline(date,n), tiles=live?seq.slice(0,3):[];root.innerHTML=datebar()+`<div class="watch58"><div class="dial"><svg viewBox="0 0 340 340">${svg}</svg></div>${wxHTML58()}</div>${wxMeta58()}<div class="legend" tabindex="0" aria-label="คำอธิบายสี ปัดซ้ายขวาเพื่อดูทั้งหมด">${[...new Map(m.a.map(a=>[a.i+'|'+a.n,a])).values()].map(a=>`<span style="color:${a.c}"><svg class="legend-icon60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon60(a.n,a.i)}</svg> ${esc(a.n)}</span>`).join('')}<span><i style="display:inline-block;width:9px;height:9px;background:#344354;border:1px solid #9ab1c4;border-radius:50%;margin-right:3px"></i>ว่าง</span></div><div class="tiles">${live?Array.from({length:3},(_,i)=>{let p=tiles[i];return `<button class="tile monitor" ${p?.free?'data-free="'+i+'"':i===0&&active&&cur.length===1?'data-active50="1"':''}><i style="--lamp:${!p||p.unknown?'#536174':i===0?'#41e0aa':'#ff626b'}"></i><small>${!p||p.unknown?"—":i===0?"เหลืออีก":"เริ่มใน"}</small><b style="color:${p?.c||'#9ab1c4'}">${p&&!p.unknown?fmt(Math.max(0,(i===0?p.e:p.s)-n)):'—'}</b><small style="color:${p?.c||'#9ab1c4'}">${p?esc(p.n)+(p.free?' +':''):'—'}</small></button>`}).join(''):`<div class="tile"><b>${fmt(1440-m.free)}</b><small>จัดสรร</small></div><div class="tile"><b>${fmt(m.free)}</b><small>ว่าง</small></div><div class="tile"><b>${fmt(m.over)}</b><small>ทับซ้อน</small></div>`}</div><div class="tile smart56"><div class="line"><b>◷ ภาพรวมเวลา 24 ชั่วโมง</b><button id="smartPlan56">จัดเวลา ›</button></div><div class="bar56" aria-label="แถบกิจกรรม 24 ชั่วโมง">${(()=>{let runs=[];m.slots.forEach((v,j)=>{let c=v.length>1?'#ff626b':v[0]?.c||'#344354',last=runs.at(-1);if(last&&last.c===c)last.e=j+1;else runs.push({c,s:j,e:j+1})});return runs.map(p=>`<span style="width:${(p.e-p.s)/14.4}%;background:${p.c}"></span>`).join('')})()}</div><div class="scale56"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><small>${hasPlan(date)?'เวลายังไม่จัดสรร '+fmt(live?remain:m.free)+' ชม.' :'ยังไม่มีแผนสำหรับวันนี้'}${live&&hasPlan(date)?' · นับจากเวลาปัจจุบัน':''}</small></div>${m.over?'<div class="msg">⚠ เวลาทับซ้อน</div>':m.a.some(a=>a.inferred)?'<div class="sub">ตามแผน · ช่วงเช้าอ้างอิงรูปแบบวันนี้</div>':''}`;['.legend','.wxmeta58'].forEach((q,i)=>{const a=root.querySelector(q);if(a&&saved69[i])a.scrollLeft=saved69[i]});bindDate();el("wxEnable58").onclick=wxFetch58;el('wxCity59').onclick=wxChoose59;el("smartPlan56").onclick=()=>{tab="settings";cycleDraft=null;cycleEdit=-1;draw()};if(root.querySelector('[data-active50]'))root.querySelector('[data-active50]').onclick=()=>{active50=active.id;actionReturn71='watch';tab='action';draw()};root.querySelectorAll('[data-free]').forEach(b=>b.onclick=()=>{let p=tiles[+b.dataset.free],start=Math.max(n,p.s),absolute=dayBase(date)+start;let c=Object.values(cycles).find(c=>{let t=dayBase(c.date)+minute(c.start);return absolute>=t&&absolute<t+1440});date=add(date,Math.floor(start/1440));tab='settings';cycleDraft=fixedDraft(date);cycleEdit=-1;quickGap51({s:absolute,e:absolute+(p.e-start),k:date})})}
+let scrollHold69=0;for(const ev of ['touchstart','touchmove','touchend','pointerdown','wheel','scroll'])root.addEventListener(ev,e=>{if(e.target.closest?.('.legend,.wxmeta58'))scrollHold69=Date.now()+1600},{passive:true,capture:true});const noiporKeys={notes:'noipor-r087-calendar-notes',done:'noipor-r087-confirmations'};
+function npRead(kind){
+ try{const a=JSON.parse(localStorage.getItem(noiporKeys[kind])||'[]');return Array.isArray(a)?a:[]}catch{return []}
+}
+function npWrite(kind,rows){
+ try{localStorage.setItem(noiporKeys[kind],JSON.stringify(rows));return ''}catch{return 'บันทึกในเครื่องไม่ได้ ลองอีกครั้งก่อนปิดหน้าต่าง'}
+}
+function npDate(k){return new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(k+'T00:00:00Z'))}
+function npClock(t){return fmt((t%1440+1440)%1440)}
+function npAbsoluteEnd(t){return t%1440===0?'24:00':npClock(t)}
+function npDateOk(k){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;
+ let d=new Date(k+'T00:00:00Z');
+ return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===k;
+}
+function npCheckTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(t)}
+function npId(){return globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2)}
+let npPreviousFocus=null,npReturnSelector=null,npDialogBusy=false;
+function npDialog(title,body,{onOpen=null}={}){
+ let modal=el('npModal');
+ if(!modal){
+  modal=document.createElement('dialog');modal.id='npModal';modal.setAttribute('aria-labelledby','npModalTitle');
+  modal.addEventListener('cancel',e=>{if(npDialogBusy)e.preventDefault()});
+  modal.addEventListener('close',()=>{const fallback=npReturnSelector?document.querySelector(npReturnSelector):null;(npPreviousFocus?.isConnected?npPreviousFocus:fallback)?.focus({preventScroll:true})});
+  document.body.append(modal);
+ }
+ if(npDialogBusy)return null;
+ if(!modal.open){
+  npPreviousFocus=document.activeElement;npReturnSelector=null;
+  if(npPreviousFocus?.id)npReturnSelector='#'+CSS.escape(npPreviousFocus.id);
+  else if(npPreviousFocus?.matches?.('[data-np-freelist]'))npReturnSelector='[data-np-freelist]';
+  else if(npPreviousFocus?.matches?.('[data-np-free-petal]'))npReturnSelector='[data-np-free-petal="'+npPreviousFocus.getAttribute('data-np-free-petal')+'"]';
+  else if(tab==='cal'&&npDateOk(date))npReturnSelector='[data-date="'+date+'"]';
+ }
+ modal.innerHTML='<header class="npModalHead"><h2 id="npModalTitle">'+esc(title)+'</h2><button type="button" id="npClose" aria-label="ปิด" autofocus>×</button></header>'+body;
+ el('npClose').onclick=()=>{if(!npDialogBusy)modal.close()};
+ if(!modal.open)modal.showModal();
+ if(onOpen)onOpen(modal);
+ return modal;
+}
+function npTakeGap(k,s,e){
+ const today=nowDate(),lo=Math.max(dayBase(k),nowMinute()),hi=dayBase(k)+1440;
+ if(k<today||!Number.isFinite(lo)||s<lo||e>hi||s>=e)return false;
+ return gaps(fixedDraft(k),k).some(g=>g.s<=s&&g.e>=e);
+}
+function npActualSaveCycle(draft){
+ const err=fixedErr(draft);if(err)return err;
+ if(usesRemoteSchedule())return saveCycle(draft);
+ const nextCycles={...cycles,[draft.date]:structuredClone(draft)}, proposed={...store,cycles46:nextCycles};
+ try{
+  const prior=JSON.parse(localStorage.getItem(key)||'{}');
+  if(JSON.stringify(prior.cycles46??{})!==JSON.stringify(store.cycles46??{}))return 'ตารางในอีกหน้าต่างมีการเปลี่ยนแปลง กรุณาเปิดใหม่ก่อนบันทึก';
+  localStorage.setItem(key,JSON.stringify(proposed));
+ }catch{return 'ยังบันทึกในเครื่องไม่ได้ กิจกรรมเดิมไม่ได้เปลี่ยน'};
+ store.cycles46=nextCycles;cycles=nextCycles;return '';
+}
+function npOpenFree(k){
+ const items=npDateOk(k)&&k>=nowDate()?gaps(fixedDraft(k),k):[];
+ npDialog('เลือกช่วงว่าง',`<p class="npHint">${esc(npDate(k))} · แตะทั้งแถวเพื่อเพิ่มกิจกรรม</p>${items.length?items.map((g,i)=>`<button type="button" class="npGapRow" data-np-choice="${i}"><b>${npClock(g.s)} – ${npAbsoluteEnd(g.e)}</b><small>ว่าง ${g.e-g.s} นาที</small></button>`).join(''):'<p>ไม่มีช่วงว่างที่จัดสรรได้ในวันที่เลือก</p>'}`,{onOpen:box=>box.querySelectorAll('[data-np-choice]').forEach(b=>b.onclick=()=>npOpenAdd(k,items[+b.dataset.npChoice]))});
+}
+function npOpenAdd(k,range){
+ if(!range||!npDateOk(k)){npOpenFree(date);return}
+ const lo=Math.max(range.s,nowMinute()),hi=Math.min(range.e,dayBase(k)+1440);
+ if(!npTakeGap(k,lo,Math.min(lo+1,hi))){npOpenFree(k);return}
+ const to=Math.min(lo+30,hi);
+ npDialog('เพิ่มกิจกรรม',`<p class="npHint">${esc(npDate(k))} · ว่าง ${npClock(lo)}–${npAbsoluteEnd(hi)} (${hi-lo} นาที)</p>
+ <form id="npAddForm"><label>กิจกรรม<input id="npActivity" type="text" required maxlength="80" placeholder="เช่น อ่านหนังสือ"></label><label>หมวดกิจกรรม<select id="npCategory">${choices74(7)}</select></label>
+ <div class="npFormSplit"><label>เริ่ม<input id="npStart" type="time" value="${npClock(lo)}" required></label><label>จบ<input id="npEnd" type="text" inputmode="text" value="${npAbsoluteEnd(to)}" maxlength="5" placeholder="18:00" required></label></div>
+ <p class="npHint">ถ้าจบเที่ยงคืน ใช้ 24:00</p><p class="npError" id="npSaveError" role="alert"></p><button type="submit" class="npPrimary" id="npSaveActivity">บันทึกกิจกรรม</button></form>`,{onOpen:box=>{
+  el('npAddForm').onsubmit=async ev=>{
+   ev.preventDefault();if(npDialogBusy)return;
+   const err=el('npSaveError'),title=el('npActivity').value.trim(),a=el('npStart').value,b=el('npEnd').value.trim(),base=dayBase(k);
+   if(!title||!npCheckTime(a)||!(npCheckTime(b)||b==='24:00')){err.textContent='ตรวจชื่อกิจกรรมและเวลา (เช่น 18:00)';return}
+   const s=base+minute(a),e=base+(b==='24:00'?1440:minute(b));
+   if(s<lo||e>hi||!npTakeGap(k,s,e)){err.textContent='เวลาที่เลือกไม่อยู่ในช่วงว่างแล้ว หรือชนกิจกรรมถัดไป';return}
+   const group=+el('npCategory').value,i=[0,1,2,4,5,8,7,11][group];const draft=fixedDraft(k);
+   draft.items.push({i,n:title,v:e-s,offset:s-base,locked:false,group74:group});
+   npDialogBusy=true;el('npSaveActivity').disabled=true;el('npClose').disabled=true;err.textContent='';
+   let message;
+   try{message=await npActualSaveCycle(draft)}catch{message='ตรวจการบันทึกไม่ได้ ลองเปิดตารางตรวจอีกครั้ง'}
+   npDialogBusy=false;el('npSaveActivity').disabled=false;el('npClose').disabled=false;
+   if(message){err.textContent=message;return}
+   box.close();npAnnounce('บันทึกกิจกรรมแล้ว');draw();
+  };
+ }});
+}
+function npAnnounce(t){
+ let node=el('npStatus');
+ if(!node){node=document.createElement('p');node.id='npStatus';node.className='npStatus';node.setAttribute('role','status');document.body.append(node)}
+ node.textContent=t;clearTimeout(node.npClear);node.npClear=setTimeout(()=>{node.textContent=''},2900);
+}
+function npConfirmKey(a){return String(a.id)+'@'+a.start;}
+function npConfirmed(a,rows=npRead('done')){return a&&rows.some(x=>x&&x.event===npConfirmKey(a));}
+function npToggleConfirm(a){
+ if(!a||a.start>nowMinute()||a.end<=nowMinute())return;
+ const rows=npRead('done').filter(x=>x&&typeof x.event==='string'&&npDateOk(x.date));
+ const key=npConfirmKey(a),old=rows.some(x=>x.event===key);
+ const next=rows.filter(x=>x.event!==key);
+ if(!old)next.push({event:key,date:nowDate(),title:a.n,at:Date.now()});
+ const er=npWrite('done',next);
+ npAnnounce(er||(old?'ถอนการยืนยันแล้ว':'ยืนยันว่ากำลังทำจริงแล้ว'));
+ watch();
+}
+function npStats(){
+ const from=add(date,1-period),rows=npRead('done').filter(x=>x&&npDateOk(x.date)&&x.date>=from&&x.date<=date);
+ root.insertAdjacentHTML('beforeend',`<section class="tile npStat"><b>ยืนยันว่าทำจริง · ${rows.length} รายการ</b><small>นับเฉพาะที่กดยืนยันในเครื่องนี้ ไม่รวมกับชั่วโมงตามแผน</small>${rows.slice().sort((a,b)=>b.at-a.at).slice(0,5).map(a=>`<div class="line"><span>${esc(String(a.title||''))}</span><small>${esc(npDate(a.date))}</small></div>`).join('')}</section>`);
+}
+function npRows(){
+ const local=npRead('notes').filter(a=>a&&npDateOk(a.date)&&typeof a.title==='string'&&(a.time===null||npCheckTime(a.time))).map(a=>({...a,local:true}));
+ const plan=Object.values(cycles).flatMap(cycleEvents).filter(a=>/^\s*นัด(?!หมายถึง|แนะ)/u.test(a.n||'')).map(a=>({id:a.id,date:a.date,title:a.n,time:npClock(a.start),local:false}));
+ return [...plan,...local].sort((a,b)=>a.date.localeCompare(b.date)||(a.time??'99:99').localeCompare(b.time??'99:99')||a.title.localeCompare(b.title,'th'));
+}
+function npDateRows(k){return npRows().filter(a=>a.date===k)}
+function npUpcoming(items){
+ const today=nowDate(),n=nowMinute(),q=items.filter(a=>a.date>today||(a.date===today&&(a.time===null||dayBase(a.date)+minute(a.time)>=n)));
+ return q.slice(0,3);
+}
+function npAppointmentList(items,links){
+ return items.length?items.map((a,i)=>`<${links?'button type="button" data-np-appoint="'+i+'"':'div'} class="npAppointment ${links&&i===0?'npNext':''}"><time>${esc(npDate(a.date))}</time><b>${esc(a.title)}</b><small>${a.time?esc(a.time)+' น.':'ไม่ระบุเวลา'}</small></${links?'button':'div'}>`).join(''):'<small>ยังไม่มีนัดล่วงหน้า</small>';
+}
+function npNoteEdit(k){
+ if(!npDateOk(k))return;
+ npDialog('เพิ่มนัดหรือวันสำคัญ',`<p class="npHint">${esc(npDate(k))} · บันทึกในเครื่องนี้ ไม่จองช่วงเวลา</p>
+ <form id="npNoteForm"><label>ชื่อนัด<input type="text" maxlength="80" id="npNoteTitle" required placeholder="เช่น นัดหมอ"></label><label>เวลา (ไม่บังคับ)<input type="time" id="npNoteTime"></label><small>ถ้าไม่ใส่เวลา จะแสดงเฉพาะวันที่</small>
+ <p class="npError" id="npNoteError" role="alert"></p><button type="submit" class="npPrimary">บันทึกนัด</button></form>`,{onOpen:box=>{
+  el('npNoteForm').onsubmit=e=>{
+   e.preventDefault();const title=el('npNoteTitle').value.trim(),time=el('npNoteTime').value||null,rows=npRead('notes');
+   let err=!title?'ใส่ชื่อนัดก่อน':time&&!npCheckTime(time)?'ตรวจเวลานัด':rows.some(a=>a&&a.date===k&&a.title===title&&a.time===time)?'มีนัดนี้แล้ว':'';
+   if(!err)err=npWrite('notes',[...rows,{id:npId(),date:k,title,time}]);
+   if(err){el('npNoteError').textContent=err;return}
+   box.close();npAnnounce('บันทึกนัดในเครื่องนี้แล้ว');draw();
+  };
+ }});
+}
+function npOpenDates(k,{showEmptyForm=false}={}){
+ const rows=npDateRows(k);
+ if(showEmptyForm&&!rows.length&&k>=nowDate()){npNoteEdit(k);return;}
+ npDialog(npDate(k),`<p class="npHint">${esc(dayTypes[npDayKind(k)]?.[0]||'ยังไม่ระบุประเภทวัน')}</p>${rows.length?npAppointmentList(rows,false):'<p>ยังไม่มีนัดในวันที่เลือก</p>'}
+ <button type="button" class="npPrimary" id="npDateAdd">＋ เพิ่มนัด</button>${rows.some(a=>a.local)?'<button id="npRemoveNote" type="button">จัดการบันทึกนัดในเครื่อง</button>':''}`,{onOpen:()=>{
+  el('npDateAdd').onclick=()=>npNoteEdit(k);
+  if(el('npRemoveNote'))el('npRemoveNote').onclick=()=>npEditList(k);
+ }});
+}
+function npEditList(k){
+ const rows=npDateRows(k).filter(a=>a.local);
+ npDialog('บันทึกนัดในเครื่อง',`<p class="npHint">${esc(npDate(k))} · ไม่กระทบกิจกรรมในตาราง</p>${rows.map((a,i)=>`<button class="npGapRow" data-np-delete="${i}" type="button"><b>${esc(a.title)}</b><small>ลบ</small></button>`).join('')}`,{onOpen:box=>box.querySelectorAll('[data-np-delete]').forEach(b=>b.onclick=()=>{
+  const a=rows[+b.dataset.npDelete];
+  if(!window.confirm('ลบบันทึกนัด «'+a.title+'» จากเครื่องนี้?'))return;
+  const next=npRead('notes').filter(x=>x&&x.id!==a.id),error=npWrite('notes',next);
+  if(error){npAnnounce(error);return}
+  npAnnounce('ลบบันทึกนัดแล้ว');draw();npOpenDates(k);
+ })});
+}
+function npDayKind(k){return kinds[k]??(usesRemoteSchedule()&&store.dayTypes?.[k]===3?3:undefined)}
+function npPetalTint(c,tint,weight){
+ const z=c.slice(1).match(/../g),a=tint.slice(1).match(/../g);
+ return '#'+z.map((v,i)=>Math.round((1-weight)*parseInt(v,16)+weight*parseInt(a[i],16)).toString(16).padStart(2,'0')).join('');
+}
+function npPetals(slots){
+ const out=[];
+ slots.forEach((v,m)=>{
+  const free=!v.length,c=free?'#304453':v.length>1?'#ff626b':v[0].c;
+  const id=free?'free':v.map(x=>x.id??x.n??x.i).join('|');
+  const tail=out.at(-1);
+  if(tail&&tail.id===id&&tail.c===c)tail.e=m+1;
+  else out.push({s:m,e:m+1,c,free,id});
+ });
+ return out;
+}
+function npPetal(p,liveN,day,canTap=false,prefix='main'){
+ const {s,e,c,free}=p,len=e-s,R=135.5,r=92.8,g=Math.min(2.0,len*.085),a=s+g,b=e-g;
+ const pt=(m,q)=>[170+q*Math.sin(m*Math.PI/720),170-q*Math.cos(m*Math.PI/720)].map(x=>x.toFixed(2)).join(' ');
+ const d=Math.min(8.8,len*.18),f=Math.min(10.8,len*.18),cr=Math.min(4.9,len*.2);
+ const past=e<=liveN,ink=free?c:past?npPetalTint(c,'#344451',.42):c;
+ const id='npInk-'+prefix+'-'+s,stops=free?['#213340','#2e4554','#355160']:[npPetalTint(ink,'#091a2a',.24),ink,npPetalTint(ink,'#eef9ff',.22)];
+ const grad=`<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="170" cy="170" r="136"><stop offset=".678" stop-color="${stops[0]}"/><stop offset=".87" stop-color="${stops[1]}"/><stop offset="1" stop-color="${stops[2]}"/></radialGradient></defs>`;
+ const path=`M ${pt(a,R-cr)} Q ${pt(a,R)} ${pt(a+d,R)} A ${R} ${R} 0 ${b-a-2*d>720?1:0} 1 ${pt(b-d,R)} Q ${pt(b,R)} ${pt(b,R-cr)} L ${pt(b,r+cr)} Q ${pt(b,r)} ${pt(b-f,r)} A ${r} ${r} 0 ${b-a-2*f>720?1:0} 0 ${pt(a+f,r)} Q ${pt(a,r)} ${pt(a,r+cr)} Z`;
+ const shape=len===1440?`<circle cx="170" cy="170" r="${(R+r)/2}" fill="none" stroke="url(#${id})" stroke-width="${R-r}"/>`:`<path d="${path}" fill="url(#${id})"/>`;
+ const start=Math.max(s,liveN<0?0:liveN),eligible=free&&canTap&&e-start>=85;
+ return `<g ${eligible?`data-np-free-petal="${s},${e}" role="button" tabindex="0" aria-label="เพิ่มกิจกรรมในช่วงว่าง ${fmt(start)} ถึง ${fmt(e)}"`:''}>${grad}${shape}</g>`;
+}
+function npBindHome(k){
+ const startGap=(a,b)=>{
+  const lo=dayBase(k)+a,hi=dayBase(k)+b;
+  if(k<nowDate()){npOpenFree(k);return}
+  const fresh=gaps(fixedDraft(k),k).find(g=>g.s<hi&&g.e>lo);
+  if(!fresh){npOpenFree(k);return}
+  npOpenAdd(k,{s:Math.max(lo,fresh.s),e:Math.min(hi,fresh.e)})
+ };
+ root.querySelectorAll('[data-np-free-petal]').forEach(p=>{
+  const go=()=>startGap(...p.dataset.npFreePetal.split(',').map(Number));
+  p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+ });
+ root.querySelectorAll('[data-np-freelist]').forEach(b=>b.onclick=()=>npOpenFree(k));
+ const demo=el('npSample');if(demo)demo.onclick=()=>npSample('work');
+}
+function npSample(mode){
+ const samples=mode==='work'?[[0,390,1,'นอน'],[540,720,0,'ทำงาน'],[720,780,3,'พักกลางวัน'],[780,1020,0,'ทำงาน'],[1080,1140,4,'ออกกำลังกาย']]:[[0,465,1,'นอน'],[540,600,4,'ออกกำลังกาย'],[720,780,3,'กินข้าว'],[960,1050,6,'เวลากับครอบครัว']];
+ const slots=Array.from({length:1440},(_,i)=>{const a=samples.find(x=>i>=x[0]&&i<x[1]);return a?[{id:a[0],c:defs74[a[2]][1]}]:[]});
+ const svg=npPetals(slots).map(x=>npPetal(x,-1,'',false,'sample')).join('');
+ npDialog('ลองดูวันตัวอย่าง',`<p class="npHint">ตารางสมมติ ไม่เปลี่ยนตารางของฉัน</p><div class="npFormSplit"><button id="npWorkDemo" aria-pressed="${mode==='work'}">วันทำงาน</button><button id="npRestDemo" aria-pressed="${mode==='rest'}">วันพัก</button></div>
+ <svg class="npDemoDial" aria-label="ตัวอย่างตาราง 24 ชั่วโมง" viewBox="20 20 300 300">${svg}<text x="170" y="178" text-anchor="middle" font-size="46" font-weight="800" fill="#eef8fb">24 ชม.</text></svg>
+ ${samples.map(([s,e,k,n])=>`<div class="npDemoRow"><i style="background:${defs74[k][1]}"></i><time>${fmt(s)}–${fmt(e)}</time><span>${esc(n)}</span></div>`).join('')}`,{onOpen:()=>{el('npWorkDemo').onclick=()=>npSample('work');el('npRestDemo').onclick=()=>npSample('rest')}});
+}
+function npBattery(m,n,live,day){
+ const remaining=live?Math.max(1,1440-n):1440,v=live?m.slots.slice(n).filter(x=>!x.length).length:m.free,pc=Math.round(100*v/remaining);
+ const name=live?'ว่างที่เหลือวันนี้':'ว่างในวันที่เลือก';
+ return `<div class="npPower"><small>${name}</small><b>${Math.floor(v/60)} ชม. ${String(v%60).padStart(2,'0')} นาที</b><span><i aria-hidden="true" style="--npPercent:${pc}%"></i><strong>${pc}%</strong></span></div>`;
+}
+
+function watch(){let saved69=['.legend','.wxmeta58'].map(q=>root.querySelector(q)?.scrollLeft||0);let d=new Date(),live=date===localDay(d),m=calc(date,live),n=appMinutes(d),cur=live?calc(date,false).slots[n]||[]:[],active=cur[0],next=m.a.find(p=>p.s>n),w=m.a.find(p=>p.i===0&&p.e>n),sl=m.a.find(p=>p.i===1&&p.e>n),remain=m.slots.slice(n).filter(x=>!x.length).length;let svg='<defs><radialGradient id="lface"><stop stop-color="#123c4c"/><stop offset="1" stop-color="#06131e"/></radialGradient><linearGradient id="rim56" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ef1ff"/><stop offset=".35" stop-color="#173d53"/><stop offset=".72" stop-color="#1b5067"/><stop offset="1" stop-color="#60ecfa"/></linearGradient></defs><circle cx="170" cy="170" r="166" fill="#071723" stroke="url(#rim56)" stroke-width="1.5"/><circle cx="170" cy="170" r="142" fill="none" stroke="#285367"/><circle cx="170" cy="170" r="114" fill="none" stroke="#0c1c28" stroke-width="43"/><circle cx="170" cy="170" r="89" fill="url(#lface)" stroke="#45b9c8" stroke-width="1.5"/>' ;for(let i=0;i<120;i++){let a=i*Math.PI/60;svg+=`<line x1="${170+145*Math.sin(a)}" y1="${170-145*Math.cos(a)}" x2="${170+(i%5?142:138)*Math.sin(a)}" y2="${170-(i%5?142:138)*Math.cos(a)}" stroke="${i%5?'#36566c':'#c3d7e4'}"/>`}for(const p of npPetals(m.slots))svg+=npPetal(p,live?n:(date<nowDate()?1440:-1),date,date>=nowDate());svg+=marks60(m.slots);for(let h of [0,3,6,9,12,15,18,21]){let a=h*Math.PI/12;svg+=`<text x="${170+157*Math.sin(a)}" y="${174-157*Math.cos(a)}" fill="#d9f4ff" font-size="13" font-weight="600" text-anchor="middle">${String(h).padStart(2,'0')}</text>`}if(live){let a=n/1440*Math.PI*2;svg+=`<line x1="${170+108*Math.sin(a)}" y1="${170-108*Math.cos(a)}" x2="${170+158*Math.sin(a)}" y2="${170-158*Math.cos(a)}" stroke="white" stroke-width="3"/><circle cx="${170+158*Math.sin(a)}" cy="${170-158*Math.cos(a)}" r="4" fill="white"/>`}let status=live?(cur.length>1?'เวลาทับซ้อน':active?active.n:hasPlan(date)?'เวลายังไม่ได้จัดสรร':'ยังไม่มีแผน'):'แผนวันที่เลือก';if(active)svg+=`<g transform="translate(160 99) scale(.83)" fill="none" stroke="${active.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon60(active.n,active.i)}</g>`;svg+=`<text x="170" y="130" fill="#91b0c9" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="2">LIFE WATCH</text><text x="170" y="181" fill="#f2faff" font-size="49" font-weight="900" text-anchor="middle">${live?fmt(n):'24H'}</text><text x="170" y="207" fill="${active?.c||'#51e2af'}" font-size="14" font-weight="700" text-anchor="middle">${esc(status.length>23?status.slice(0,22)+"…":status)}</text>`;svg+=walkRing78();let seq=timeline(date,n), tiles=live?seq.slice(0,3):[], confirmed=npConfirmed(active);root.innerHTML=datebar()+`<div class="watch58"><div class="dial"><svg viewBox="0 0 340 340">${svg}</svg></div>${wxHTML58()}</div>${wxMeta58()}<div class="legend" tabindex="0" aria-label="คำอธิบายสี ปัดซ้ายขวาเพื่อดูทั้งหมด">${[...new Map(m.a.map(a=>[a.i+'|'+a.n,a])).values()].map(a=>`<span style="color:${a.c}"><svg class="legend-icon60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon60(a.n,a.i)}</svg> ${esc(a.n)}</span>`).join('')}<span><i style="display:inline-block;width:9px;height:9px;background:#344354;border:1px solid #9ab1c4;border-radius:50%;margin-right:3px"></i>ว่าง</span></div><div class="tiles">${live?Array.from({length:3},(_,i)=>{let p=tiles[i],a=i===0&&active&&cur.length===1;const tile=`<button class="tile monitor" ${p?.free?'data-free="'+i+'"':a?'data-active50="1"':''}>${a?'':`<i style="--lamp:${!p||p.unknown?'#536174':i===0?'#41e0aa':'#ff626b'}"></i>`}<small>${!p||p.unknown?"—":i===0?(a?'เหลืออีก · จัดการ':'เหลืออีก'):"เริ่มใน"}</small><b style="color:${p?.c||'#9ab1c4'}">${p&&!p.unknown?fmt(Math.max(0,(i===0?p.e:p.s)-n)):'—'}</b><small style="color:${p?.c||'#9ab1c4'}">${p?esc(p.n)+(p.free?' +':''):'—'}</small></button>`;
+return a?`<div class="npActiveWrap" data-confirmed="${Boolean(confirmed)}">${tile}<button type="button" class="npLamp" id="npConfirm" aria-pressed="${Boolean(confirmed)}" aria-label="${confirmed?'ถอนยืนยันว่าทำจริง':'ยืนยันว่ากำลังทำจริง'}"><i aria-hidden="true"></i>${confirmed?'<i aria-hidden="true"></i>':''}${confirmed?'กำลังทำจริง':'ยืนยันทำจริง'}</button></div>`:tile}).join(''):`<div class="tile"><b>${fmt(1440-m.free)}</b><small>จัดสรร</small></div><div class="tile"><b>${fmt(m.free)}</b><small>ว่าง</small></div><div class="tile"><b>${fmt(m.over)}</b><small>ทับซ้อน</small></div>`}</div><div class="tile smart56"><div class="line"><b>◷ ภาพรวมเวลา 24 ชั่วโมง</b><div class="npSmartActions"><button id="smartPlan56">จัดเวลา ›</button>${date>=nowDate()?'<button type="button" data-np-freelist>＋ ว่าง</button>':''}</div></div><div class="bar56" aria-label="แถบกิจกรรม 24 ชั่วโมง">${(()=>{let runs=[];m.slots.forEach((v,j)=>{let c=v.length>1?'#ff626b':v[0]?.c||'#344354',last=runs.at(-1);if(last&&last.c===c)last.e=j+1;else runs.push({c,s:j,e:j+1})});return runs.map(p=>`<span style="width:${(p.e-p.s)/14.4}%;background:${p.c}"></span>`).join('')})()}</div><div class="scale56"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div> ${npBattery(m,n,live,date)}<div class="npBottomActions"><small>แตะกลีบเทาหรือกด ＋ ว่าง</small><button type="button" id="npSample">ลองวันตัวอย่าง</button></div></div>${m.over?'<div class="msg">⚠ เวลาทับซ้อน</div>':m.a.some(a=>a.inferred)?'<div class="sub">ตามแผน · ช่วงเช้าอ้างอิงรูปแบบวันนี้</div>':''}`;['.legend','.wxmeta58'].forEach((q,i)=>{const a=root.querySelector(q);if(a&&saved69[i])a.scrollLeft=saved69[i]});bindDate();el("wxEnable58").onclick=wxFetch58;el('wxCity59').onclick=wxChoose59;el("smartPlan56").onclick=()=>{tab="settings";cycleDraft=null;cycleEdit=-1;draw()};if(root.querySelector('[data-active50]'))root.querySelector('[data-active50]').onclick=()=>{active50=active.id;actionReturn71='watch';tab='action';draw()};root.querySelectorAll('[data-free]').forEach(b=>b.onclick=()=>npOpenFree(date));if(el('npConfirm'))el('npConfirm').onclick=()=>npToggleConfirm(active);npBindHome(date)}
 // Monitor uses actual dated calendar events only. No inferred morning or repeating without opt-in.
 function timeline(k,n){
  let out=[];
@@ -316,7 +590,7 @@ function timeline(k,n){
  if(firstUnknown>=0){let later=seq.slice(firstUnknown+1).some(p=>!p.unknown&&!p.free);if(!later)seq=seq.slice(0,firstUnknown+1)}
  return seq;
 }
-const dayTypes=[["ทำงาน","#38bdf8","◈"],["วันหยุด","#41e0aa","☕"],["วันกิจกรรม","#e7b858","✦"],["ป่วย","#f08b9a","✚"]];let kinds=store.dayTypes||{};function calendar(){let y=+date.slice(0,4),mo=+date.slice(5,7),first=date.slice(0,7)+'-01',num=new Date(y,mo,0).getDate(),off=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;root.innerHTML=`<h2>ปฏิทินชีวิต</h2><div class="line"><button id="prevM">‹</button><b>${date.slice(0,7)}</b><button id="nextM">›</button></div><div class="cal">${['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:num},(_,i)=>{let k=first.slice(0,8)+String(i+1).padStart(2,'0'),a=intervals(k);return `<button data-date="${k}" class="${k===date?'sel':''}">${i+1}<br><span style="color:${dayTypes[kinds[k]]?.[1]||'#344354'}">●</span></button>`}).join('')}</div><div class="tile line"><b>${date}</b><small>${dayTypes[kinds[date]]?.[0]||'ยังไม่ระบุ'}</small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><button id="editD" class="primary timeAction52"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ตั้งเวลา / จัดกิจกรรม</span><span aria-hidden="true">›</span></button><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};root.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{date=b.dataset.date;draw()});async function setDayKind(kind){
+const dayTypes=[["ทำงาน","#38bdf8","◈"],["วันหยุด","#41e0aa","☕"],["วันกิจกรรม","#e7b858","✦"],["ป่วย","#f08b9a","✚"]];let kinds=store.dayTypes||{};function calendar(){let y=+date.slice(0,4),mo=+date.slice(5,7),first=date.slice(0,7)+'-01',num=new Date(y,mo,0).getDate(),off=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7,appointments=npRows(),soon=npUpcoming(appointments);root.innerHTML=`<div class="npCalHead"><h2>ปฏิทินชีวิต</h2><button type="button" id="npNewNote">＋ เพิ่มนัด</button></div><section class="tile npUpcoming"><h3>นัดถัดไป</h3>${npAppointmentList(soon,true)}</section><div class="line"><button id="prevM">‹</button><b>${date.slice(0,7)}</b><button id="nextM">›</button></div><div class="cal">${['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:num},(_,i)=>{let k=first.slice(0,8)+String(i+1).padStart(2,'0'),count=appointments.filter(a=>a.date===k).length,kind=dayTypes[npDayKind(k)];return `<button data-date="${k}" class="${k===date?'sel':''}" aria-label="${esc(npDate(k)+(kind?' · '+kind[0]:'')+(count?' · มีนัด '+count+' รายการ':''))}">${i+1}<br><span style="color:${kind?.[1]||'#344354'}">●</span>${count?`<i class="npMark" aria-hidden="true">${count>1?Math.min(count,9):''}</i>`:''}</button>`}).join('')}</div><small class="npCalHint">แตะวันที่เพื่อดูหรือเพิ่มนัด · สัญลักษณ์สีทองคือมีนัด</small><div class="tile line"><b>${date}</b><small>${dayTypes[npDayKind(date)]?.[0]||'ยังไม่ระบุ'}</small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><button id="editD" class="primary timeAction52"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ตั้งเวลา / จัดกิจกรรม</span><span aria-hidden="true">›</span></button><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};root.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{date=b.dataset.date;draw();npOpenDates(date,{showEmptyForm:true})});root.querySelectorAll('[data-np-appoint]').forEach(b=>b.onclick=()=>{let a=soon[+b.dataset.npAppoint];if(a){date=a.date;draw();npOpenDates(date)}});el('npNewNote').onclick=()=>npNoteEdit(date);async function setDayKind(kind){
  if(usesRemoteSchedule()&&kind===3){
   const local=store.dayTypes??={};
   local[date]=3;
@@ -431,6 +705,7 @@ root.innerHTML=`<h2>เข้าใจชีวิต <small>· LIFE INSIGHT</sm
 root.querySelector('.insightTop73').insertAdjacentHTML('afterend',report76());root.querySelector('.insightTop73').hidden=true;root.querySelector('.insightGrid73').hidden=true;root.querySelector('.insightGrid73').previousElementSibling.hidden=true;
 root.querySelectorAll('[data-period]').forEach(x=>x.onclick=()=>{period=+x.dataset.period;insightGroup73=-1;draw()});root.querySelectorAll('[data-group73]').forEach(x=>x.onclick=()=>{insightGroup73=+x.dataset.group73;draw();el('groupDetail73').scrollIntoView({block:'nearest'})});if(el('close73'))el('close73').onclick=()=>{insightGroup73=-1;draw()};el('goal73').onclick=()=>{root.innerHTML=`<h2>เป้าหมายชีวิต</h2>${[['work','งานไม่เกิน'],['sleep','นอนอย่างน้อย'],['personal','ส่วนตัว / สุขภาพอย่างน้อย']].map(([k,t])=>`<div class="tile line"><label>${t} (ชม.)</label><input id="goal_${k}" type="number" min="0" max="24" step="0.5" value="${goals[k]}" style="width:85px"></div>`).join('')}<button id="goalSave73" class="primary">บันทึกเป้าหมาย</button><button id="goalBack73">กลับ</button><div id="goalMsg73" class="msg"></div>`;el('goalBack73').onclick=draw;el('goalSave73').onclick=()=>{let g=Object.fromEntries(['work','sleep','personal'].map(k=>[k,Number(el('goal_'+k).value)]));if(Object.values(g).some(x=>!Number.isFinite(x)||x<0||x>24)){el('goalMsg73').textContent='ระบุ 0–24 ชม.';return}store.goals50=g;persist();draw()}}}
 function draw(){root.dataset.view=tab;tabs();({watch,cal:calendar,settings,stats,action:actionPage50}[tab])();if(tab==='settings'&&mode49==='more'&&root.querySelector('#backup54'))walkSettings82();if(tab==='stats'){
+ npStats();
  if(usesRemoteSchedule()&&connectedActual.length){
   const from=dayBase(add(date,1-period)),until=dayBase(date)+1440;
   const rows=connectedActual.filter(a=>a.start<until&&a.start+a.minutes>from);
