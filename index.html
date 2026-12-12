@@ -109,7 +109,14 @@ html,body{background:#030b13;color:#eafaff;color-scheme:dark}#life31{background:
 #life31 .np89-note-edit{display:grid;gap:5px}
 #life31 .np89-note-edit button{text-align:left;overflow-wrap:anywhere;font-size:13px}
 #life31 #np89DeleteNote{color:#ff9d9d}
-</style></head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R089</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
+</style><style>
+#life31 .page[data-view=cal] .np90-calactions{display:grid;grid-template-columns:.92fr 1.08fr;gap:5px;min-width:0;flex:none}
+#life31 .page[data-view=cal] .np90-calactions .timeAction52{min-width:0;white-space:nowrap;padding-inline:4px;line-height:1.2;font-size:clamp(12px,3.6vw,16px);margin:0}
+#life31 #editD.timeAction52.np90-plan{border-color:#3a5f72;background:#132e3d;color:#d1e7ef;box-shadow:none;font-size:clamp(12px,3.6vw,16px);padding-inline:4px;line-height:1.2}
+#life31 .np90-form-actions{display:grid;grid-template-columns:.82fr 1.18fr;gap:6px}
+#life31 .np90-form-actions button{min-height:44px}
+#life31 .np89-edit-card .np89-modes{grid-template-columns:1fr 1fr}
+</style></head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R090</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
 (()=>{const el=id=>document.getElementById(id), root=el('lPage'), localDay=d=>usesRemoteSchedule()?bangkokDay(d):[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'), nowDate=()=>localDay(new Date()), add=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*86400000).toISOString().slice(0,10), minute=x=>{let [h,m]=x.split(':').map(Number);return h*60+m}, fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), colors=['#38bdf8','#51e2af','#f59e42','#f59e42','#e7b858','#f08b9a','#e88c55','#e78ae9','#7b9ef9','#c6dc69','#ff796c','#24c7c9'], labels=['ทำงาน','นอน','เดินทางไป','เดินทางกลับ','กิจวัตร','ดูแลตัวเอง','ธุระ','กิจกรรม 1','กิจกรรม 2','กิจกรรม 3','กิจกรรม 4','กิจกรรม 5'], starts=['09:00','23:00','08:00','17:00','07:00','18:00','19:00','20:00','20:30','21:00','21:30','22:00'], ends=['17:00','07:00','09:00','18:00','08:00','19:00','20:00','20:30','21:00','21:30','22:00','22:30'];let data=store.life31||{},repeat=store.lifeRepeat36||null,date=nowDate(),tab='watch',page=0,edit=-1,period=7,draft=null;let cycles=store.cycles46||{},cycleDraft=null,cycleEdit=-1;
 let scheduleLink=null,linkedView=false,linkVersion=null,linkPending=false,connectedActual=[];
 try{linkPending=localStorage.getItem('vita365-connected-r086')==='linked'}catch{}
@@ -491,20 +498,19 @@ function np89Return(day,open=false){
  if(open)np89PopupShow(day,np89MonthEvents(day.slice(0,7)).get(day));
 }
 function np89EditOpen(){
- np89Edit={day:date,kind:'plan',names:{timed:'',note:''},start:'',end:'',noteId:null,busy:false,error:''};
+ np89Edit={day:date,kind:'timed',names:{timed:'',note:''},start:'',end:'',noteId:null,busy:false,error:''};
  tab='settings';page=0;mode49='main';cycleDraft=null;cycleEdit=-1;draw();root.scrollTop=0;
 }
 function np89Tabs(e){
- return '<div class="np89-modes" aria-label="เลือกประเภท">'+[['plan','กิจกรรม'],['timed','นัดหมาย'],['note','วันสำคัญ']].map(([k,label])=>'<button type="button" data-np89-kind="'+k+'" aria-pressed="'+(e.kind===k)+'" '+(e.busy?'disabled':'')+'>'+label+'</button>').join('')+'</div>';
+ return '<div class="np89-modes" aria-label="เลือกประเภท">'+[['timed','นัดหมาย'],['note','วันสำคัญ']].map(([k,label])=>'<button type="button" data-np89-kind="'+k+'" aria-pressed="'+(e.kind===k)+'" '+(e.busy?'disabled':'')+'>'+label+'</button>').join('')+'</div>';
 }
 function np89BindModes(e){
  root.querySelectorAll('[data-np89-kind]').forEach(b=>b.onclick=()=>{
   if(e.busy||e.kind===b.dataset.np89Kind)return;
-  const was=e.kind;e.kind=b.dataset.np89Kind;e.error='';
-  if(e.kind==='plan'||was==='plan'){mode49='main';cycleDraft=null;cycleEdit=-1}
+  e.kind=b.dataset.np89Kind;e.error='';
   draw();root.scrollTop=0;
  });
- const back=el('np89Back');if(back)back.onclick=()=>{if(!e.busy)np89Return(e.day)};
+ for(const id of ['np89Back','np90Cancel']){const b=el(id);if(b)b.onclick=()=>{if(!e.busy)np89Return(e.day)}}
 }
 function np89Persisted(){
  const raw=localStorage.getItem(key);
@@ -545,14 +551,14 @@ function np89EditorScreen(e){
  const timed=e.kind==='timed', disabled=e.busy?'disabled':'';
  const label=new Intl.DateTimeFormat('th-TH',{weekday:'long',year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(e.day+'T00:00:00Z'));
  const old=timed?[]:np89List(store[np89NotesKey],e.day);
- root.innerHTML=`<div class="np89-edit-head"><button id="np89Back" type="button" aria-label="กลับปฏิทิน" ${disabled}>‹</button><h2>จัดกิจกรรม</h2></div>
+ root.innerHTML=`<div class="np89-edit-head"><button id="np89Back" type="button" aria-label="กลับปฏิทิน" ${disabled}>‹</button><h2>เพิ่มนัด / วันสำคัญ</h2></div>
  <div class="tile np89-daylabel">▦ ${esc(label)}</div>
  <div class="tile np89-edit-card"><div><span class="np89-menu-caption">เลือกประเภท</span>${np89Tabs(e)}</div>
  <form id="np89EditorForm" class="np89-form" novalidate>
  <label>${timed?'ชื่อนัด':'ชื่อวันสำคัญ'}<input id="np89Name" maxlength="95" placeholder="${timed?'เช่น นัดหมอ':'เช่น วันเกิดเอ'}" value="${esc(e.names[e.kind])}" ${disabled}></label>
  ${timed?`<div class="np89-times"><label>เวลาเริ่ม<input id="np89Start" type="time" value="${esc(e.start)}" ${disabled}></label><label>เวลาจบ<input id="np89End" type="time" value="${esc(e.end)}" ${disabled}></label></div>`:'<div class="np89-notehint"><b>ไม่ต้องใส่เวลา</b><span>แสดงในปฏิทิน โดยไม่จองเวลาว่าง</span></div>'}
  <div class="np89-editor-foot"><small class="np89-help">${timed?'นัดหมายจองเวลาที่ระบุในตาราง':'วันสำคัญเก็บในเครื่องนี้และไม่ซิงก์ข้ามเครื่อง'}</small>
- <div class="msg" role="status">${esc(e.error)}</div><button type="submit" class="primary" ${disabled}>${e.busy?'กำลังบันทึก…':'✓ บันทึก'}</button>
+ <div class="msg" role="status">${esc(e.error)}</div><div class="np90-form-actions"><button type="button" id="np90Cancel" ${disabled}>ยกเลิก</button><button type="submit" class="primary" ${disabled}>${e.busy?'กำลังบันทึก…':'✓ บันทึก'}</button></div>
  ${!timed&&e.noteId?`<button type="button" id="np89DeleteNote" ${disabled}>ลบวันสำคัญนี้</button>`:''}</div></form></div>
  ${old.length?`<div class="tile np89-note-edit"><small>วันสำคัญที่บันทึกไว้ในวันนี้ · แตะเพื่อแก้</small>${old.map((n,i)=>`<button type="button" data-np89-note="${i}" ${disabled}>${esc(n.name)}</button>`).join('')}</div>`:''}`;
  np89BindModes(e);
@@ -585,20 +591,14 @@ function np89EditorScreen(e){
 function np89Settings(){
  const e=np89Edit;
  if(!e||e.day!==date){np89Edit=null;settings();return}
- if(e.kind!=='plan'){np89EditorScreen(e);return}
- settings();
- if(mode49==='main'){
-  const toolbar=document.createElement('div');toolbar.className='tile';
-  toolbar.innerHTML='<div class="np89-edit-head"><button id="np89Back" type="button" aria-label="กลับปฏิทิน">‹</button><span class="np89-menu-caption">เลือกประเภท</span></div>'+np89Tabs(e);
-  root.prepend(toolbar);np89BindModes(e);
- }
+ np89EditorScreen(e);
 }
 
 function calendar(){let y=+date.slice(0,4),mo=+date.slice(5,7),first=date.slice(0,7)+'-01',num=new Date(y,mo,0).getDate(),off=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;
  const month=first.slice(0,7), events=np89MonthEvents(month), list=[...events].sort(([a],[b])=>a.localeCompare(b)).flatMap(([,rows])=>rows);
  const ticker=list.length?`<button class="np89-ticker" id="np89Ticker" type="button"><span class="np89-ticklabel">${month===localDay(new Date()).slice(0,7)?'เดือนนี้':'นัดเดือน '+mo}</span><span class="np89-slide"></span></button>`:'';
  root.innerHTML=`<h2 class="np89-title">ปฏิทินชีวิต${ticker}</h2><div class="line"><button id="prevM">‹</button><b>${date.slice(0,7)}</b><button id="nextM">›</button></div><div class="cal">${['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:num},(_,i)=>{let k=first.slice(0,8)+String(i+1).padStart(2,'0'),count=events.get(k)?.length??0;
- return `<button data-date="${k}" class="${k===date?'sel':''}" aria-label="${np89Short(k)} · ${dayTypes[kinds[k]]?.[0]||'ยังไม่ระบุ'}${count?' · นัดหรือวันสำคัญ '+count+' รายการ':''}">${i+1}<br><span style="color:${dayTypes[kinds[k]]?.[1]||'#344354'}" aria-hidden="true">●</span>${count?`<span class="np89-count" aria-hidden="true">${count}</span>`:''}</button>`}).join('')}</div><div class="tile line"><b>${date}</b><small>${dayTypes[kinds[date]]?.[0]||'ยังไม่ระบุ'}</small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><button id="editD" class="primary timeAction52"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ตั้งเวลา / จัดกิจกรรม</span><span aria-hidden="true">›</span></button><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};np89Ticker(month,list);
+ return `<button data-date="${k}" class="${k===date?'sel':''}" aria-label="${np89Short(k)} · ${dayTypes[kinds[k]]?.[0]||'ยังไม่ระบุ'}${count?' · นัดหรือวันสำคัญ '+count+' รายการ':''}">${i+1}<br><span style="color:${dayTypes[kinds[k]]?.[1]||'#344354'}" aria-hidden="true">●</span>${count?`<span class="np89-count" aria-hidden="true">${count}</span>`:''}</button>`}).join('')}</div><div class="tile line"><b>${date}</b><small>${dayTypes[kinds[date]]?.[0]||'ยังไม่ระบุ'}</small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><div class="np90-calactions"><button type="button" id="editD" class="timeAction52 np90-plan">จัดกิจกรรม</button><button type="button" id="np90AddCalendar" class="primary timeAction52">＋ นัด / วันสำคัญ</button></div><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};np89Ticker(month,list);
  root.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{const scroll=root.scrollTop;date=b.dataset.date;draw();root.scrollTop=scroll;np89PopupShow(date,events.get(date))});
  async function setDayKind(kind){
  if(usesRemoteSchedule()&&kind===3){
@@ -615,7 +615,7 @@ function calendar(){let y=+date.slice(0,4),mo=+date.slice(5,7),first=date.slice(
  store.dayTypes=kinds;persist();draw();
 }
 root.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>setDayKind(+b.dataset.kind));
-el('clearKind').onclick=()=>setDayKind(null);el('editD').onclick=np89EditOpen;el('watchD').onclick=()=>{tab='watch';draw()}}
+el('clearKind').onclick=()=>setDayKind(null);el('editD').onclick=()=>{np89Edit=null;tab='settings';page=0;cycleDraft=null;cycleEdit=-1;draw()};el('np90AddCalendar').onclick=np89EditOpen;el('watchD').onclick=()=>{tab='watch';draw()}}
 function carryCandidate(k){let prev=add(k,-1);if(data[prev]||store.roster[prev]||plan(prev).some(a=>a.on)||store.dayTypes?.[prev]!==undefined)return null;let p=plan(k).map(a=>({...a,on:a.on&&minute(a.e)<minute(a.s)&&minute(a.e)>0}));return p.some(a=>a.on)?p:null}function addCarry(k){let p=carryCandidate(k);if(!p)return false;let prev=add(k,-1);data[prev]=p;if(calc(prev).over||calc(k).over){delete data[prev];return false}save();return true}function timeSelect(id,value){let [h,m]=value.split(':');const opts=(n,v)=>Array.from({length:n},(_,i)=>{let t=String(i).padStart(2,'0');return `<option value="${t}" ${t===v?'selected':''}>${t}</option>`}).join('');return `<div class="timepick"><select id="${id}h" aria-label="${id==='st'?'ชั่วโมงเริ่ม':'ชั่วโมงสิ้นสุด'}">${opts(24,h)}</select><span>:</span><select id="${id}m" aria-label="${id==='st'?'นาทีเริ่ม':'นาทีสิ้นสุด'}">${opts(60,m)}</select></div>`}function getTime(id){return el(id+'h').value+':'+el(id+'m').value}function stamp(m){return new Date(m*60000).toISOString().slice(0,10).slice(5).replace('-','/')+' '+fmt((m%1440+1440)%1440)}
 function majority(a){let mid=(Math.floor(a.start/1440)+1)*1440,first=Math.min(a.end,mid)-a.start,second=a.end-a.start-first;if(!second)return '';return 'หลัก '+new Date((second>first?mid:a.start)*60000).toISOString().slice(5,10)+' '+Math.round(Math.max(first,second)/(a.end-a.start)*100)+'%'}
 function cycleError(c){let total=cycleTotal(c);if(!c.items.some(a=>a.v>0))return 'เพิ่มระยะเวลากิจกรรมอย่างน้อยหนึ่งรายการ';if(total>1440)return 'เกิน 24 ชั่วโมง '+fmt(total-1440);if(c.items.some(a=>a.v&&!a.n.trim()))return 'ระบุชื่อกิจกรรม';let other=Object.values(cycles).filter(x=>x.date!==c.date).flatMap(cycleEvents),own=cycleEvents(c);for(let a of own)for(let b of other){let d=new Date(),now=dayBase(localDay(d))+d.getHours()*60+d.getMinutes(),st=Math.max(a.start,b.start,now),en=Math.min(a.end,b.end);if(st<en)return 'ชน '+a.n+' / '+b.n+' · '+stamp(st)+'–'+stamp(en)}return ''}
