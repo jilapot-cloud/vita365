@@ -1,0 +1,42 @@
+{
+  "product": "น้อยพอ (Noipor)",
+  "version": 2,
+  "documentType": "public-onboarding-guide",
+  "status": "limited_pilot",
+  "locale": "th-TH",
+  "publicGuide": "./",
+  "app": "../",
+  "grantsAccess": false,
+  "containsPersonalData": false,
+  "defaultMode": "teach",
+  "manualSteps": {
+    "pickDate": "แตะ ตั้งค่า ที่แถบล่าง แล้วใช้ลูกศรข้างวันที่",
+    "findTime": "แตะช่วงใน เวลาว่าง · แตะเพื่อเพิ่ม หรือเลือก ค้นหาเวลา",
+    "add": "เลือกกิจกรรม ระยะ และเวลาเริ่ม แล้วแตะ บันทึกกิจกรรม",
+    "verify": "ดูชื่อและเวลาใน กิจกรรมที่จัดไว้",
+    "move": "แตะกิจกรรมที่ยังไม่เริ่มใน กิจกรรมที่จัดไว้ แล้วแก้เวลาเริ่ม"
+  },
+  "modes": [
+    {
+      "mode": "teach",
+      "instruction": "Teach the steps in the user's language. A request to teach does not authorize an edit."
+    },
+    {
+      "mode": "assist_on_open_page",
+      "requires": ["explicit_user_request_to_edit", "supported_browser_control", "verified_intended_calendar"],
+      "instruction": "Use the existing Noipor page through authorized browser tools. Do not write to a new browser with a different calendar. Clarify an ambiguous request and verify the visible result before reporting success. If unable to act, explain where the user can press instead."
+    },
+    {
+      "mode": "connected_schedule",
+      "requires": ["available_connector", "owner_authorization", "successful_read_only_context_check"],
+      "instruction": "A guide link cannot grant access or install a connector. Direct AI edits are in a limited pilot. If the user has no authorized connector, offer teaching mode."
+    }
+  ],
+  "setup": [
+    {"step":"check_connector","instruction":"Only for connected_schedule mode: check for an available Noipor connector."},
+    {"step":"owner_authorizes","instruction":"Have the owner authorize on the connector’s own screen. Never ask for passwords, keys or calendar exports in chat."},
+    {"step":"verify_read","instruction":"Verify the intended calendar with a read-only context check."},
+    {"step":"help","instruction":"Act only on the requested task and verify the result before claiming success."}
+  ],
+  "fallback": "If browser control or an authorized connector is unavailable, guide the user through the visible steps instead of reporting a change."
+}

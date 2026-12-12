@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071722">
+<meta name="description" content="วิธีดูเวลาว่าง เพิ่มและแก้กิจกรรมในน้อยพอ ส่งให้ AI สอนใช้หรือช่วยกดได้เมื่อเจ้าของอนุญาต ลิงก์ไม่ให้สิทธิ์แก้ไข">
+<title>ส่งลิงก์ให้ AI ของฉัน | น้อยพอ</title>
+<link rel="icon" href="../noipor-n-flow-192.png">
+<link rel="alternate" type="application/json" title="Noipor AI onboarding" href="./ai-setup.json">
+<style>
+:root{color-scheme:dark;background:#071722;color:#effaff;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:36rem;margin:auto;padding:24px 20px 42px}
+header{display:flex;align-items:center;gap:12px;margin:4px 0 26px}
+header img{border-radius:11px}
+header strong{font-size:1.23rem}
+header strong span,a{color:#73eddb}
+h1{font-size:clamp(1.75rem,7vw,2.5rem);line-height:1.15;margin:9px 0 11px}
+h2{font-size:1.1rem;margin:0 0 6px}
+p{margin:.45rem 0}
+.eyebrow{color:#ffdc99;font-size:.85rem;font-weight:700}
+.muted,small{color:#bfd1da}
+.panel{background:#102834;border:1px solid #315265;border-radius:16px;padding:17px;margin:20px 0}
+ol{padding-left:1.5rem;margin:.5rem 0}
+li+li{margin-top:.5rem}
+.action,input{width:100%;font:inherit;border-radius:10px;padding:10px 12px;min-height:44px}
+.action{border:0;background:#67e5d1;color:#062522;font-weight:800;margin:12px 0 6px;cursor:pointer}
+input{background:#0a1c27;color:#effaff;border:1px solid #44616d}
+label,.back,summary{display:block;min-height:44px;align-content:center}
+:focus-visible{outline:3px solid #ffd289;outline-offset:3px}
+.example{font-size:.95rem}
+#copy-status{min-height:1.6em;margin:0;padding:0;font-size:.85rem}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+ <header><img src="../noipor-n-flow-192.png" alt="" width="39" height="39"><strong>น้อย<span>พอ</span></strong></header>
+ <p class="eyebrow">คู่มือจัดตาราง · ไม่ต้องเชื่อมบัญชีเพื่ออ่าน</p>
+ <h1>ส่งลิงก์ให้ AI ของฉัน</h1>
+ <p class="muted">ส่งให้ AI ที่เปิดลิงก์ได้ แล้วบอกว่า «สอนฉันแพลนวันพรุ่งนี้ในน้อยพอ»</p>
+ <section class="panel" aria-label="ลิงก์คู่มือ">
+  <label for="share-address">ลิงก์ที่ส่งให้ AI</label>
+  <input id="share-address" type="url" readonly spellcheck="false" autocomplete="off" value="https://jilapot-cloud.github.io/vita365/connect-ai/">
+  <button class="action" id="copy-address" type="button">คัดลอกลิงก์ให้ AI</button>
+  <p id="copy-status" aria-live="polite" class="muted"></p>
+  <small>ลิงก์นี้เป็นคู่มือ ไม่พาข้อมูลตารางหรือสิทธิ์แก้ไขไปด้วย</small>
+ </section>
+ <section aria-labelledby="how">
+  <h2 id="how">ลองจัดวันพรุ่งนี้</h2>
+  <ol>
+   <li>เปิด <a href="../">น้อยพอ</a> แล้วแตะ <b>ตั้งค่า</b> ที่แถบล่าง จากนั้นกดลูกศรขวาข้างวันที่ให้เป็นพรุ่งนี้</li>
+   <li>ตรง <b>เวลาว่าง · แตะเพื่อเพิ่ม</b> แตะช่วงที่ต้องการ หรือกด <b>ค้นหาเวลา</b> เพื่อเลือกจากช่วงที่ว่างพอ</li>
+   <li>เลือกกิจกรรม ระยะเวลา และเวลาเริ่ม แล้วกด <b>บันทึกกิจกรรม</b> ลองดูผลใน <b>กิจกรรมที่จัดไว้</b></li>
+  </ol>
+  <p class="muted">อยากเลื่อนเวลา? แตะรายการที่ยังไม่เริ่มใน <b>กิจกรรมที่จัดไว้</b> แล้วแก้เวลาเริ่ม</p>
+ </section>
+ <section class="panel" aria-labelledby="assist">
+  <h2 id="assist">ให้ AI กดแทนได้ไหม?</h2>
+  <p>ถ้า AI ควบคุมหน้าเว็บที่มี <b>ตารางของคุณจริง</b> ได้ และคุณขอให้แก้รายการนั้น ก็ให้ช่วยได้ เช่น «ช่วยเพิ่มอ่านหนังสือพรุ่งนี้ 18:00 น. 30 นาที»</p>
+  <p class="muted">ถ้า AI เปิดได้แค่คู่มือ มองไม่เห็นตาราง หรืออยู่คนละเบราว์เซอร์ ให้บอกตำแหน่งปุ่มทีละขั้นแทน ตารางที่ยังไม่ได้เชื่อมจะไม่ย้ายข้ามเครื่องเอง</p>
+  <p class="muted">การสั่งให้แก้ตารางจากแชตโดยไม่เปิดเว็บ ต้องใช้ตัวเชื่อมที่บัญชีคุณอนุญาตแยกต่างหาก ตอนนี้ยังอยู่ในวงทดลอง</p>
+ </section>
+ <details class="panel">
+  <summary>ข้อมูลสำหรับ AI ที่อ่านลิงก์นี้</summary>
+  <p lang="en">Start by teaching the steps above in the user's language. Asking for instructions is not permission to edit. This guide grants no access and never contains the person's schedule.</p>
+  <p lang="en">Only help operate the page if the person explicitly asks for a change, your browser tools can reach their existing Noipor session, and you can verify the intended calendar. Do not start a new anonymous calendar merely to complete a task. Ask if the date, time, or activity is unclear. Verify the visible result after saving, or explain that you could not save and show the button to press. Do not ask for passwords, tokens or backup files.</p>
+  <p lang="en">For work while the page is closed, use an already available Noipor connector only after the owner authorizes it and a read-only check succeeds. A share link is not a connector. Direct AI edits are in a limited pilot.</p>
+  <a href="./ai-setup.json">อ่านขั้นตอนแบบ JSON</a>
+ </details>
+ <a class="back" href="../">← กลับน้อยพอ</a>
+</main>
+<script>
+const field=document.getElementById('share-address');
+const message=document.getElementById('copy-status');
+field.value=new URL('./',location.href).href;
+document.getElementById('copy-address').addEventListener('click',async()=>{
+ try{
+  await navigator.clipboard.writeText(field.value);
+  message.textContent='คัดลอกแล้ว เอาไปวางในแชต AI ได้เลย';
+ }catch{
+  field.focus();
+  field.select();
+  message.textContent='เลือกคัดลอกลิงก์จากช่องด้านบนได้เลย';
+ }
+});
+</script>
+</body>
+</html>
