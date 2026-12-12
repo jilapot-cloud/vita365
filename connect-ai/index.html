@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071722">
-<meta name="description" content="วิธีดูเวลาว่าง เพิ่มและแก้กิจกรรมในน้อยพอ ส่งให้ AI สอนใช้หรือช่วยกดได้เมื่อเจ้าของอนุญาต ลิงก์ไม่ให้สิทธิ์แก้ไข">
-<title>ส่งลิงก์ให้ AI ของฉัน | น้อยพอ</title>
+<meta name="description" content="น้อยพอ (Noipor) คือเว็บแอปจัดตารางชีวิต ดูเวลา 24 ชั่วโมง หาช่วงว่าง และแพลนงานหรือเวลาพักบนมือถือ พร้อมคู่มือให้ AI ที่คุณใช้อยู่ช่วยวางแผน">
+<title>น้อยพอ (Noipor) | เว็บแอปจัดตารางชีวิตและวางแผนเวลา</title>
+<link rel="canonical" href="https://jilapot-cloud.github.io/vita365/connect-ai/">
+<meta property="og:title" content="น้อยพอ (Noipor) | เว็บแอปจัดตารางชีวิต">
+<meta property="og:description" content="เห็นทั้งวันบนหน้าปัด 24 ชั่วโมง หาช่วงว่าง แล้วกันเวลาไว้ให้สิ่งที่สำคัญ">
+<meta property="og:url" content="https://jilapot-cloud.github.io/vita365/connect-ai/">
 <link rel="icon" href="../noipor-n-flow-192.png">
 <link rel="alternate" type="application/json" title="Noipor AI onboarding" href="./ai-setup.json">
 <style>
@@ -25,6 +29,9 @@ p{margin:.45rem 0}
 .panel{background:#102834;border:1px solid #315265;border-radius:16px;padding:17px;margin:20px 0}
 ol{padding-left:1.5rem;margin:.5rem 0}
 li+li{margin-top:.5rem}
+.launch{display:inline-block;margin-top:12px;padding:9px 15px;border-radius:10px;color:#062522;background:#67e5d1;font-weight:750;text-decoration:none}
+.question{margin:0 0 14px}
+.question h3{margin:0;font-size:1rem}
 .action,input{width:100%;font:inherit;border-radius:10px;padding:10px 12px;min-height:44px}
 .action{border:0;background:#67e5d1;color:#062522;font-weight:800;margin:12px 0 6px;cursor:pointer}
 input{background:#0a1c27;color:#effaff;border:1px solid #44616d}
@@ -38,11 +45,15 @@ summary{cursor:pointer;font-weight:700}
 <body>
 <main>
  <header><img src="../noipor-n-flow-192.png" alt="" width="39" height="39"><strong>น้อย<span>พอ</span></strong></header>
- <p class="eyebrow">คู่มือจัดตาราง · ไม่ต้องเชื่อมบัญชีเพื่ออ่าน</p>
- <h1>ส่งลิงก์ให้ AI ของฉัน</h1>
- <p class="muted">ส่งให้ AI ที่เปิดลิงก์ได้ แล้วบอกว่า «สอนฉันแพลนวันพรุ่งนี้ในน้อยพอ»</p>
- <section class="panel" aria-label="ลิงก์คู่มือ">
-  <label for="share-address">ลิงก์ที่ส่งให้ AI</label>
+ <p class="eyebrow">คู่มือเว็บแอป · เปิดอ่านได้โดยไม่ต้องล็อกอิน</p>
+ <h1>น้อยพอ เว็บแอปจัดตารางชีวิต</h1>
+ <p><strong>น้อยพอ (Noipor)</strong> ช่วยให้เห็นทั้งวันบนหน้าปัด 24 ชั่วโมง ว่ามีงานอะไรต่อ เหลือช่วงไหนว่าง และจะแบ่งเวลาให้ตัวเองเมื่อไหร่</p>
+ <p class="muted">เช่น ถ้าอยากออกกำลังกาย 30 นาที เปิดน้อยพอเพื่อหาช่วงว่าง แล้วบันทึกลงในตารางของวันนั้นได้เลย</p>
+ <a class="launch" href="../">เปิดเว็บแอปน้อยพอ</a>
+ <section class="panel" aria-labelledby="share-guide">
+  <h2 id="share-guide">ให้ AI ช่วยวางแผนเวลา</h2>
+  <p>ส่งคู่มือนี้ให้ AI ที่เปิดลิงก์ได้ แล้วบอกช่วงที่มีงานหรือนัดไว้ และกิจกรรมที่อยากทำเพิ่ม AI จะช่วยเสนอเวลาได้ แต่ลิงก์นี้ไม่เปิดตารางส่วนตัวให้ AI อ่าน</p>
+  <label for="share-address">ลิงก์คู่มือสำหรับส่งให้ AI</label>
   <input id="share-address" type="url" readonly spellcheck="false" autocomplete="off" value="https://jilapot-cloud.github.io/vita365/connect-ai/">
   <button class="action" id="copy-address" type="button">คัดลอกลิงก์ให้ AI</button>
   <p id="copy-status" aria-live="polite" class="muted"></p>
@@ -62,6 +73,21 @@ summary{cursor:pointer;font-weight:700}
   <p>ถ้า AI ควบคุมหน้าเว็บที่มี <b>ตารางของคุณจริง</b> ได้ และคุณขอให้แก้รายการนั้น ก็ให้ช่วยได้ เช่น «ช่วยเพิ่มอ่านหนังสือพรุ่งนี้ 18:00 น. 30 นาที»</p>
   <p class="muted">ถ้า AI เปิดได้แค่คู่มือ มองไม่เห็นตาราง หรืออยู่คนละเบราว์เซอร์ ให้บอกตำแหน่งปุ่มทีละขั้นแทน ตารางที่ยังไม่ได้เชื่อมจะไม่ย้ายข้ามเครื่องเอง</p>
   <p class="muted">การสั่งให้แก้ตารางจากแชตโดยไม่เปิดเว็บ ต้องใช้ตัวเชื่อมที่บัญชีคุณอนุญาตแยกต่างหาก ตอนนี้ยังอยู่ในวงทดลอง</p>
+ </section>
+ <section class="panel" aria-labelledby="faq">
+  <h2 id="faq">คำถามที่พบบ่อย</h2>
+  <div class="question">
+   <h3>น้อยพอใช้บนมือถือได้ไหม?</h3>
+   <p>ใช้ได้ เปิดเว็บแอปน้อยพอในเบราว์เซอร์บนมือถือ แล้วเริ่มวางแผนจากวันที่ต้องการได้เลย</p>
+  </div>
+  <div class="question">
+   <h3>หาวันว่างหรือช่วงว่างดูตรงไหน?</h3>
+   <p>เลือกวันในปฏิทินหรือใช้ลูกศรข้างวันที่ แล้วเข้าเมนูตั้งค่าเพื่อดูช่วง «เวลาว่าง · แตะเพื่อเพิ่ม»</p>
+  </div>
+  <div class="question">
+   <h3>ถ้า AI เปิดลิงก์คู่มือไม่ได้ล่ะ?</h3>
+   <p>บอก AI ว่าช่วงไหนไม่ว่างและอยากทำอะไรเพิ่ม ให้ AI ช่วยเสนอเวลา แล้วใช้ขั้นตอนบนหน้านี้บันทึกลงน้อยพอเอง</p>
+  </div>
  </section>
  <details class="panel">
   <summary>ข้อมูลสำหรับ AI ที่อ่านลิงก์นี้</summary>
