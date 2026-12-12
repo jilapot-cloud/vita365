@@ -70,7 +70,46 @@ html,body{background:#030b13;color:#eafaff;color-scheme:dark}#life31{background:
 #life31 .page[data-view=watch] .smart56 .noipor-free-summary{white-space:nowrap}
 #life31 .page[data-view=watch] .noipor-free-summary strong{font-weight:850;color:#c6f8f6}
 @media(max-width:305px){#life31 .page[data-view=watch] .smart56 .noipor-free-summary{font-size:11px}}
-</style></head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R088</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
+</style><style>#life31 .page[data-view=cal] .np89-title{position:relative}
+#life31 .np89-title .np89-ticker{position:absolute;left:120px;right:0;top:50%;transform:translateY(-50%);width:auto;min-width:0;display:flex;align-items:center;gap:6px;height:25px;min-height:0;padding:0 6px;border:1px solid #407481;border-radius:7px;background:#142f3d;color:#ecfaff;font-size:11px;font-weight:700;text-align:left;overflow:hidden}
+#life31 .np89-ticker .np89-ticklabel{color:#8cebdc;font-size:10px;padding-right:6px;border-right:1px solid #467d88;white-space:nowrap;flex:none}
+#life31 .np89-ticker .np89-slide{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:11px;color:#edfaff;font-weight:680}
+#life31 .np89-ticker .np89-slide b{color:#f1d494;font-size:inherit}
+#life31 .np89-ticker .np89-enter{animation:np89-in .36s ease-out}
+@keyframes np89-in{from{transform:translateX(32px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#life31 .np89-ticker .np89-enter{animation:none}}
+#life31 .page[data-view=cal] .cal button[data-date]{position:relative}
+#life31 .page[data-view=cal] .np89-count{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;min-width:13px;height:13px;padding:0 2px;border-radius:5px;background:#dcefee;color:#142936;font-weight:850;font-size:9px;line-height:1;font-variant-numeric:tabular-nums;pointer-events:none}
+#life31 .np89-pop{position:fixed;z-index:20;width:min(250px,calc(100vw - 24px));padding:8px 11px 9px;border:1px solid #65cfc6;border-radius:13px;background:#0c2231;color:#eff9ff;box-shadow:0 8px 24px #0008}
+#life31 .np89-pop::after{content:"";position:absolute;left:var(--np89-arrow,50%);width:8px;height:8px;bottom:-5px;transform:translateX(-50%) rotate(45deg);border-right:1px solid #65cfc6;border-bottom:1px solid #65cfc6;background:#0c2231}
+#life31 .np89-pop.np89-below::after{top:-5px;bottom:auto;transform:translateX(-50%) rotate(225deg)}
+#life31 .np89-pop header{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #31505f;padding-bottom:3px;font-size:14px;background:none}
+#life31 .np89-pop header small{color:#b1ceda;font-size:11px}
+#life31 .np89-pop header button{min-width:26px;height:26px;min-height:0;line-height:20px;padding:0;border:0;background:transparent;font-size:20px;color:#bcd7df}
+#life31 .np89-poprows{max-height:145px;overflow:auto;padding-top:4px}
+#life31 .np89-poprow{display:grid;grid-template-columns:44px 1fr;gap:5px;line-height:1.35;padding:4px 0;font-size:12px;overflow-wrap:anywhere}
+#life31 .np89-poprow b{color:#84e6d7;font-size:11px}
+#life31 .np89-edit-head{display:flex;align-items:center;gap:10px;margin:0}
+#life31 .np89-edit-head h2{margin:0}
+#life31 .np89-edit-head button{min-width:34px;min-height:36px;padding:2px 7px;font-size:19px}
+#life31 .np89-daylabel{color:#c3e6ec;font-size:14px;font-weight:720}
+#life31 .np89-edit-card{display:grid;gap:12px;padding:13px;background:#102635}
+#life31 .np89-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid #284a5d;background:#091d2a;border-radius:11px}
+#life31 .np89-modes button{min-height:36px;min-width:0;padding:2px 2px;border:1px solid transparent;background:transparent;color:#b6d0db;font-size:13px;font-weight:720;white-space:nowrap}
+#life31 .np89-modes button[aria-pressed=true]{border-color:#75ddcb;background:#174550;color:#c8ffef}
+#life31 .np89-menu-caption{font-size:12px;color:#bfd6e2;display:block;margin-bottom:5px}
+#life31 .np89-form{display:grid;gap:12px;margin:0}
+#life31 .np89-form label{display:grid;gap:5px;color:#bfd6e2;font-size:13px}
+#life31 .np89-form input{box-sizing:border-box;width:100%;min-width:0;height:44px;padding:5px 9px;border:1px solid #395b70;border-radius:10px;background:#0a1e2c;color:#eefaff;font-size:16px;color-scheme:dark}
+#life31 .np89-form .np89-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#life31 .np89-form .np89-notehint{display:grid;gap:3px;border:1px solid #326065;border-radius:11px;background:#123238;padding:9px 10px;color:#bbd7dd;font-size:12px}
+#life31 .np89-form .np89-notehint b{color:#9cf5e1}
+#life31 .np89-editor-foot{display:grid;gap:6px}
+#life31 .np89-help{color:#abc9d5;font-size:12px;line-height:1.4}
+#life31 .np89-note-edit{display:grid;gap:5px}
+#life31 .np89-note-edit button{text-align:left;overflow-wrap:anywhere;font-size:13px}
+#life31 #np89DeleteNote{color:#ff9d9d}
+</style></head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R089</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
 (()=>{const el=id=>document.getElementById(id), root=el('lPage'), localDay=d=>usesRemoteSchedule()?bangkokDay(d):[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'), nowDate=()=>localDay(new Date()), add=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*86400000).toISOString().slice(0,10), minute=x=>{let [h,m]=x.split(':').map(Number);return h*60+m}, fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), colors=['#38bdf8','#51e2af','#f59e42','#f59e42','#e7b858','#f08b9a','#e88c55','#e78ae9','#7b9ef9','#c6dc69','#ff796c','#24c7c9'], labels=['ทำงาน','นอน','เดินทางไป','เดินทางกลับ','กิจวัตร','ดูแลตัวเอง','ธุระ','กิจกรรม 1','กิจกรรม 2','กิจกรรม 3','กิจกรรม 4','กิจกรรม 5'], starts=['09:00','23:00','08:00','17:00','07:00','18:00','19:00','20:00','20:30','21:00','21:30','22:00'], ends=['17:00','07:00','09:00','18:00','08:00','19:00','20:00','20:30','21:00','21:30','22:00','22:30'];let data=store.life31||{},repeat=store.lifeRepeat36||null,date=nowDate(),tab='watch',page=0,edit=-1,period=7,draft=null;let cycles=store.cycles46||{},cycleDraft=null,cycleEdit=-1;
 let scheduleLink=null,linkedView=false,linkVersion=null,linkPending=false,connectedActual=[];
 try{linkPending=localStorage.getItem('vita365-connected-r086')==='linked'}catch{}
@@ -160,7 +199,7 @@ function intervals(k,preview=false){let base=dayBase(k);return Object.values(cyc
 function cycleKnown(k){return !!cycles[k]||intervals(k).length>0}
 function conflicts(k){let all=[...events(add(k,-1)),...events(k),...events(add(k,1))],now=Date.parse(nowDate()+'T00:00:00Z')/60000+new Date().getHours()*60+new Date().getMinutes(),out=[];for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){let a=all[i],b=all[j],start=Math.max(a.start,b.start,now),end=Math.min(a.end,b.end);if(end>start&&(a.date===k||b.date===k))out.push({a,b,start,end})}return out}
 function conflictText(x){let d=new Date(x.start*60000).toISOString().slice(0,10);return x.a.n+' / '+x.b.n+' · '+d+' '+fmt(x.start%1440)+'–'+fmt(x.end%1440||1440)}
-function arc(s,e,c){let r=114,pt=m=>[170+r*Math.sin(m*Math.PI/720),170-r*Math.cos(m*Math.PI/720)];if(e<=s)return '';if(e-s>=1440)return `<circle cx="170" cy="170" r="114" fill="none" stroke="${c}" stroke-width="43"/>`;let a=pt(s),b=pt(e);return `<path d="M ${a.join(' ')} A 114 114 0 ${e-s>720?1:0} 1 ${b.join(' ')}" fill="none" stroke="${c}" stroke-width="43"/>`}function ringRuns(slots){let out=[];slots.forEach((v,m)=>{let c=v.length>1?'#ff626b':v[0]?.c;if(!c)return;let last=out.at(-1);if(last&&last.c===c&&last.e===m)last.e++;else out.push({s:m,e:m+1,c})});return out}function duration(s,e){return (minute(e)-minute(s)+1440)%1440}function previewSlots(s,d){return Array.from({length:1440},(_,m)=>((m-minute(s)+1440)%1440)<d?[{c:colors[edit]||colors[1]}]:[])}function calc(k,preview=false){let a=intervals(k,preview),slots=Array.from({length:1440},(_,m)=>a.filter(p=>m>=p.s&&m<p.e));return {a,slots,free:slots.filter(x=>!x.length).length,over:slots.filter(x=>x.length>1).length}}function pattern(k){let a=plan(k).flatMap((p,i)=>splitActivity(p).map(q=>({...q,n:p.n,i,c:color74({i,n:p.n}),id:k+'|'+i}))),slots=Array.from({length:1440},(_,m)=>a.filter(p=>m>=p.s&&m<p.e));return {a,slots,free:slots.filter(x=>!x.length).length,over:slots.filter(x=>x.length>1).length}}function save(){store.life31=data;persist()}function icon56(t){let paths={watch:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',stats:'<path d="M4 20V11m5 9V5m6 15v-8m5 8V3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">${paths[t]||''}</svg>`}function tabs(){el('lTabs').innerHTML=[['watch','◷','หน้าปัด'],['cal','▦','ปฏิทิน'],['stats','▥','สถิติ'],['settings','⚙','ตั้งค่า']].map(([t,i,n])=>`<button data-ltab="${t}" class="${tab===t?'on':''}"><b>${icon56(t)}</b>${n}</button>`).join('');el('lTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.ltab;edit=-1;page=0;cycleDraft=null;cycleEdit=-1;draw()})}function datebar(){if(tab==='watch'){let d=new Date(date+'T12:00:00'),label=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(d).replace(/,/g,'').toUpperCase();return `<div class="line date80"><button id="prevD" aria-label="วันก่อนหน้า">‹</button><b>${label}</b><span class="walkDate80" title="${appleSteps85(date)!==undefined?'ก้าวจาก Apple Health':esc(walk78.msg||'จำนวนก้าวโดยประมาณ')}">${'👣'} ${(walkDaily82(date).meters/1000).toFixed(2)} km · ${walkDaily82(date).steps.toLocaleString()} ก้าว</span><button id="nextD" aria-label="วันถัดไป">›</button></div>`}return `<div class="line"><button id="prevD">‹</button><b>${date}</b><button id="nextD">›</button></div>`}function bindDate(){el('prevD').onclick=()=>{date=add(date,-1);cycleDraft=null;cycleEdit=-1;draw()};el('nextD').onclick=()=>{date=add(date,1);cycleDraft=null;cycleEdit=-1;draw()}}let active50=null;
+function arc(s,e,c){let r=114,pt=m=>[170+r*Math.sin(m*Math.PI/720),170-r*Math.cos(m*Math.PI/720)];if(e<=s)return '';if(e-s>=1440)return `<circle cx="170" cy="170" r="114" fill="none" stroke="${c}" stroke-width="43"/>`;let a=pt(s),b=pt(e);return `<path d="M ${a.join(' ')} A 114 114 0 ${e-s>720?1:0} 1 ${b.join(' ')}" fill="none" stroke="${c}" stroke-width="43"/>`}function ringRuns(slots){let out=[];slots.forEach((v,m)=>{let c=v.length>1?'#ff626b':v[0]?.c;if(!c)return;let last=out.at(-1);if(last&&last.c===c&&last.e===m)last.e++;else out.push({s:m,e:m+1,c})});return out}function duration(s,e){return (minute(e)-minute(s)+1440)%1440}function previewSlots(s,d){return Array.from({length:1440},(_,m)=>((m-minute(s)+1440)%1440)<d?[{c:colors[edit]||colors[1]}]:[])}function calc(k,preview=false){let a=intervals(k,preview),slots=Array.from({length:1440},(_,m)=>a.filter(p=>m>=p.s&&m<p.e));return {a,slots,free:slots.filter(x=>!x.length).length,over:slots.filter(x=>x.length>1).length}}function pattern(k){let a=plan(k).flatMap((p,i)=>splitActivity(p).map(q=>({...q,n:p.n,i,c:color74({i,n:p.n}),id:k+'|'+i}))),slots=Array.from({length:1440},(_,m)=>a.filter(p=>m>=p.s&&m<p.e));return {a,slots,free:slots.filter(x=>!x.length).length,over:slots.filter(x=>x.length>1).length}}function save(){store.life31=data;persist()}function icon56(t){let paths={watch:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',stats:'<path d="M4 20V11m5 9V5m6 15v-8m5 8V3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">${paths[t]||''}</svg>`}function tabs(){el('lTabs').innerHTML=[['watch','◷','หน้าปัด'],['cal','▦','ปฏิทิน'],['stats','▥','สถิติ'],['settings','⚙','ตั้งค่า']].map(([t,i,n])=>`<button data-ltab="${t}" class="${tab===t?'on':''}"><b>${icon56(t)}</b>${n}</button>`).join('');el('lTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{np89Edit=null;tab=b.dataset.ltab;edit=-1;page=0;cycleDraft=null;cycleEdit=-1;draw()})}function datebar(){if(tab==='watch'){let d=new Date(date+'T12:00:00'),label=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(d).replace(/,/g,'').toUpperCase();return `<div class="line date80"><button id="prevD" aria-label="วันก่อนหน้า">‹</button><b>${label}</b><span class="walkDate80" title="${appleSteps85(date)!==undefined?'ก้าวจาก Apple Health':esc(walk78.msg||'จำนวนก้าวโดยประมาณ')}">${'👣'} ${(walkDaily82(date).meters/1000).toFixed(2)} km · ${walkDaily82(date).steps.toLocaleString()} ก้าว</span><button id="nextD" aria-label="วันถัดไป">›</button></div>`}return `<div class="line"><button id="prevD">‹</button><b>${date}</b><button id="nextD">›</button></div>`}function bindDate(){el('prevD').onclick=()=>{date=add(date,-1);cycleDraft=null;cycleEdit=-1;draw()};el('nextD').onclick=()=>{date=add(date,1);cycleDraft=null;cycleEdit=-1;draw()}}let active50=null;
 let actionReturn71='watch';
 function activeInfo71(id){let all=Object.values(cycles).flatMap(cycleEvents),a=all.find(x=>x.id===id),now=nowMinute();if(!a||now<a.start||now>=a.end)return null;let next=all.filter(b=>b.id!==id&&b.end>now&&b.start>=a.end).sort((x,y)=>x.start-y.start)[0];let max=Math.min(a.start+1440,next?next.start:Infinity);return {a,now,max,next}}
 async function adjust71(id,end,remove=false,unlock=false,done=false){
@@ -359,7 +398,209 @@ function timeline(k,n){
  if(firstUnknown>=0){let later=seq.slice(firstUnknown+1).some(p=>!p.unknown&&!p.free);if(!later)seq=seq.slice(0,firstUnknown+1)}
  return seq;
 }
-const dayTypes=[["ทำงาน","#38bdf8","◈"],["วันหยุด","#41e0aa","☕"],["วันกิจกรรม","#e7b858","✦"],["ป่วย","#f08b9a","✚"]];let kinds=store.dayTypes||{};function calendar(){let y=+date.slice(0,4),mo=+date.slice(5,7),first=date.slice(0,7)+'-01',num=new Date(y,mo,0).getDate(),off=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;root.innerHTML=`<h2>ปฏิทินชีวิต</h2><div class="line"><button id="prevM">‹</button><b>${date.slice(0,7)}</b><button id="nextM">›</button></div><div class="cal">${['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:num},(_,i)=>{let k=first.slice(0,8)+String(i+1).padStart(2,'0'),a=intervals(k);return `<button data-date="${k}" class="${k===date?'sel':''}">${i+1}<br><span style="color:${dayTypes[kinds[k]]?.[1]||'#344354'}">●</span></button>`}).join('')}</div><div class="tile line"><b>${date}</b><small>${dayTypes[kinds[date]]?.[0]||'ยังไม่ระบุ'}</small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><button id="editD" class="primary timeAction52"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ตั้งเวลา / จัดกิจกรรม</span><span aria-hidden="true">›</span></button><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};root.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{date=b.dataset.date;draw()});async function setDayKind(kind){
+const dayTypes=[["ทำงาน","#38bdf8","◈"],["วันหยุด","#41e0aa","☕"],["วันกิจกรรม","#e7b858","✦"],["ป่วย","#f08b9a","✚"]];let kinds=store.dayTypes||{};const np89Months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+let np89Edit=null,np89Timer=0,np89Month='',np89Index=0,np89Paused=false;
+const np89NotesKey='noiporCalendarNotesV1';
+function np89Short(k){return +k.slice(8)+' '+np89Months[+k.slice(5,7)-1]}
+function np89List(obj,k){
+ const list=Object.hasOwn(obj??{},k)?obj[k]:[];
+ return Array.isArray(list)?list.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&x.name.trim()).slice(0,20):[];
+}
+function np89MonthEvents(month){
+ const all=new Map();
+ const append=(day,row)=>{if(!all.has(day))all.set(day,[]);all.get(day).push(row)};
+ for(const c of Object.values(cycles)){
+  for(const a of cycleEvents(c)){
+   if(!a.date.startsWith(month+'-')||!/^นัด/.test(a.n.trim()))continue;
+   append(a.date,{day:a.date,title:a.n.trim().replace(/^นัด[:：]\s*/,''),time:a.start-dayBase(a.date),id:a.id});
+  }
+ }
+ for(const k of Object.keys(store[np89NotesKey]??{})){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!k.startsWith(month+'-'))continue;
+  for(const note of np89List(store[np89NotesKey],k))append(k,{day:k,title:note.name,time:null,id:note.id});
+ }
+ for(const list of all.values())list.sort((a,b)=>(a.time??1440)-(b.time??1440));
+ return all;
+}
+function np89Ticker(mark,rows){
+ clearTimeout(np89Timer);
+ const button=el('np89Ticker');
+ if(!button||!rows.length)return;
+ if(np89Month!==mark){
+  np89Month=mark;np89Paused=false;
+  np89Index=rows.findIndex(r=>r.day>=localDay(new Date()));
+  if(np89Index<0)np89Index=0;
+ }
+ np89Index%=rows.length;
+ const slot=button.querySelector('.np89-slide');
+ const show=(move=false)=>{
+  const row=rows[np89Index], stamp=np89Short(row.day)+(row.time===null?'':' '+fmt(row.time));
+  const time=document.createElement('b');time.textContent=stamp;
+  slot.replaceChildren(time,document.createTextNode(' · '+row.title));
+  button.title=stamp+' · '+row.title+(rows.length===1?'':np89Paused?' · แตะเพื่อเล่นต่อ':' · แตะเพื่อหยุด');
+  button.setAttribute('aria-label','นัดและวันสำคัญ: '+button.title);
+  button.setAttribute('aria-pressed',String(np89Paused));
+  if(move){slot.classList.remove('np89-enter');void slot.offsetWidth;slot.classList.add('np89-enter')}
+ };
+ const next=()=>{
+  clearTimeout(np89Timer);
+  if(rows.length<=1||np89Paused||!button.isConnected)return;
+  np89Timer=setTimeout(()=>{
+   if(!button.isConnected||tab!=='cal')return;
+   if(!document.hidden){np89Index=(np89Index+1)%rows.length;show(true)}
+   next();
+  },3000);
+ };
+ button.onclick=()=>{if(rows.length>1){np89Paused=!np89Paused;show();next()}};
+ show();next();
+}
+function np89PopupClose(restore=false){
+ const p=el('np89DayPopup');
+ if(!p)return;
+ const anchor=root.querySelector('[data-date="'+p.dataset.day+'"]');
+ p.remove();
+ if(restore)anchor?.focus({preventScroll:true});
+}
+function np89PopupPlace(){
+ const p=el('np89DayPopup');if(!p)return;
+ const anchor=root.querySelector('[data-date="'+p.dataset.day+'"]');if(!anchor){p.remove();return}
+ const a=anchor.getBoundingClientRect(), bound=root.getBoundingClientRect(), life=el('life31').getBoundingClientRect(), width=p.offsetWidth,height=p.offsetHeight;
+ if(a.bottom<bound.top||a.top>bound.bottom){p.remove();return}
+ const x=Math.max(life.left+10,Math.min(life.right-10-width,a.left+a.width/2-width/2));
+ const below=a.top-height-9<Math.max(5,bound.top+3);
+ const ideal=below?a.bottom+8:a.top-height-8;
+ p.classList.toggle('np89-below',below);
+ p.style.left=x+'px';p.style.top=Math.max(5,Math.min(innerHeight-height-8,ideal))+'px';
+ p.style.setProperty('--np89-arrow',Math.max(13,Math.min(width-13,a.left+a.width/2-x))+'px');
+ p.style.visibility='visible';
+}
+function np89PopupShow(day,rows){
+ np89PopupClose();if(!rows?.length)return;
+ const p=document.createElement('section');p.id='np89DayPopup';p.className='np89-pop';p.dataset.day=day;
+ p.setAttribute('role','dialog');p.setAttribute('aria-label',np89Short(day)+' '+rows.length+' รายการ');
+ p.style.visibility='hidden';
+ p.innerHTML='<header><b>'+esc(np89Short(day))+' <small>· '+rows.length+' รายการ</small></b><button type="button" aria-label="ปิดรายการวันที่เลือก">×</button></header><div class="np89-poprows">'+rows.map(r=>'<div class="np89-poprow"><b>'+(r.time===null?'ทั้งวัน':fmt(r.time))+'</b><span>'+esc(r.title)+'</span></div>').join('')+'</div>';
+ root.append(p);np89PopupPlace();p.querySelector('button').onclick=()=>np89PopupClose(true);
+}
+root.addEventListener('scroll',np89PopupPlace,{passive:true});
+window.addEventListener('resize',np89PopupPlace,{passive:true});
+document.addEventListener('pointerdown',e=>{const p=el('np89DayPopup');if(p&&!p.contains(e.target))np89PopupClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('np89DayPopup')){e.preventDefault();np89PopupClose(true)}});
+function np89Return(day,open=false){
+ np89Edit=null;cycleDraft=null;cycleEdit=-1;date=day;tab='cal';draw();
+ if(open)np89PopupShow(day,np89MonthEvents(day.slice(0,7)).get(day));
+}
+function np89EditOpen(){
+ np89Edit={day:date,kind:'plan',names:{timed:'',note:''},start:'',end:'',noteId:null,busy:false,error:''};
+ tab='settings';page=0;mode49='main';cycleDraft=null;cycleEdit=-1;draw();root.scrollTop=0;
+}
+function np89Tabs(e){
+ return '<div class="np89-modes" aria-label="เลือกประเภท">'+[['plan','กิจกรรม'],['timed','นัดหมาย'],['note','วันสำคัญ']].map(([k,label])=>'<button type="button" data-np89-kind="'+k+'" aria-pressed="'+(e.kind===k)+'" '+(e.busy?'disabled':'')+'>'+label+'</button>').join('')+'</div>';
+}
+function np89BindModes(e){
+ root.querySelectorAll('[data-np89-kind]').forEach(b=>b.onclick=()=>{
+  if(e.busy||e.kind===b.dataset.np89Kind)return;
+  const was=e.kind;e.kind=b.dataset.np89Kind;e.error='';
+  if(e.kind==='plan'||was==='plan'){mode49='main';cycleDraft=null;cycleEdit=-1}
+  draw();root.scrollTop=0;
+ });
+ const back=el('np89Back');if(back)back.onclick=()=>{if(!e.busy)np89Return(e.day)};
+}
+function np89Persisted(){
+ const raw=localStorage.getItem(key);
+ if(raw===null)return store;
+ const snap=JSON.parse(raw);if(!snap||!snap.roster||!snap.health)throw Error('อ่านตารางในเครื่องไม่ได้');
+ return snap;
+}
+function np89SaveNote(day,title,id=null,remove=false){
+ const snap=np89Persisted(), old=snap[np89NotesKey]??{};
+ const notes=np89List(old,day);
+ if(id&&!notes.some(n=>n.id===id))throw Error('รายการนี้ถูกเปลี่ยนแล้ว กรุณาเปิดใหม่');
+ if(!remove&&notes.some(n=>n.id!==id&&n.name===title))throw Error('มีวันสำคัญชื่อนี้อยู่แล้ว');
+ if(!id&&notes.length>=20)throw Error('บันทึกวันสำคัญได้ไม่เกิน 20 รายการต่อวัน');
+ const next=notes.filter(n=>n.id!==id);
+ if(!remove)next.push({id:id??crypto.randomUUID(),name:title});
+ const all={...old,[day]:next};if(!next.length)delete all[day];
+ localStorage.setItem(key,JSON.stringify({...snap,[np89NotesKey]:all}));
+ store[np89NotesKey]=all;
+}
+async function np89SaveTimed(e,title){
+ const check=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
+ if(!check.test(e.start)||!check.test(e.end))return 'ระบุเวลาเริ่มและเวลาจบ';
+ const start=minute(e.start),end=minute(e.end);
+ if(end<=start)return 'เวลาจบต้องหลังเวลาเริ่มในวันเดียวกัน';
+ if(dayBase(e.day)+start<nowMinute())return 'เลือกเวลาเริ่มที่ยังไม่ผ่าน';
+ const storedTitle=/^นัด/.test(title)?title:'นัด: '+title;
+ const c=fixedDraft(e.day);
+ c.items.push({i:7,n:storedTitle,offset:start,v:end-start,group74:6});
+ const err=fixedErr(c);if(err)return err;
+ if(usesRemoteSchedule())return await saveCycle(c);
+ const snap=np89Persisted(), current=snap.cycles46??{};
+ if(JSON.stringify(current)!==JSON.stringify(cycles))return 'ตารางในเครื่องเปลี่ยนแล้ว กรุณาเปิดปฏิทินใหม่ก่อนบันทึก';
+ const next={...current,[e.day]:c};
+ localStorage.setItem(key,JSON.stringify({...snap,cycles46:next}));
+ store.cycles46=next;cycles=next;return '';
+}
+function np89EditorScreen(e){
+ const timed=e.kind==='timed', disabled=e.busy?'disabled':'';
+ const label=new Intl.DateTimeFormat('th-TH',{weekday:'long',year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(e.day+'T00:00:00Z'));
+ const old=timed?[]:np89List(store[np89NotesKey],e.day);
+ root.innerHTML=`<div class="np89-edit-head"><button id="np89Back" type="button" aria-label="กลับปฏิทิน" ${disabled}>‹</button><h2>จัดกิจกรรม</h2></div>
+ <div class="tile np89-daylabel">▦ ${esc(label)}</div>
+ <div class="tile np89-edit-card"><div><span class="np89-menu-caption">เลือกประเภท</span>${np89Tabs(e)}</div>
+ <form id="np89EditorForm" class="np89-form" novalidate>
+ <label>${timed?'ชื่อนัด':'ชื่อวันสำคัญ'}<input id="np89Name" maxlength="95" placeholder="${timed?'เช่น นัดหมอ':'เช่น วันเกิดเอ'}" value="${esc(e.names[e.kind])}" ${disabled}></label>
+ ${timed?`<div class="np89-times"><label>เวลาเริ่ม<input id="np89Start" type="time" value="${esc(e.start)}" ${disabled}></label><label>เวลาจบ<input id="np89End" type="time" value="${esc(e.end)}" ${disabled}></label></div>`:'<div class="np89-notehint"><b>ไม่ต้องใส่เวลา</b><span>แสดงในปฏิทิน โดยไม่จองเวลาว่าง</span></div>'}
+ <div class="np89-editor-foot"><small class="np89-help">${timed?'นัดหมายจองเวลาที่ระบุในตาราง':'วันสำคัญเก็บในเครื่องนี้และไม่ซิงก์ข้ามเครื่อง'}</small>
+ <div class="msg" role="status">${esc(e.error)}</div><button type="submit" class="primary" ${disabled}>${e.busy?'กำลังบันทึก…':'✓ บันทึก'}</button>
+ ${!timed&&e.noteId?`<button type="button" id="np89DeleteNote" ${disabled}>ลบวันสำคัญนี้</button>`:''}</div></form></div>
+ ${old.length?`<div class="tile np89-note-edit"><small>วันสำคัญที่บันทึกไว้ในวันนี้ · แตะเพื่อแก้</small>${old.map((n,i)=>`<button type="button" data-np89-note="${i}" ${disabled}>${esc(n.name)}</button>`).join('')}</div>`:''}`;
+ np89BindModes(e);
+ const name=el('np89Name');name.oninput=()=>{e.names[e.kind]=name.value};
+ for(const [id,k] of [['np89Start','start'],['np89End','end']]){
+  const f=el(id);if(f){f.oninput=f.onchange=()=>{e[k]=f.value}}
+ }
+ root.querySelectorAll('[data-np89-note]').forEach(b=>b.onclick=()=>{
+  const n=old[+b.dataset.np89Note];if(!n||e.busy)return;
+  e.noteId=n.id;e.names.note=n.name;e.error='';draw();
+ });
+ if(el('np89DeleteNote'))el('np89DeleteNote').onclick=()=>{
+  if(e.busy||!confirm('ลบวันสำคัญนี้จากปฏิทิน?'))return;
+  try{np89SaveNote(e.day,'',e.noteId,true);np89Return(e.day,true)}
+  catch(err){e.error=err.message||'ลบไม่ได้';draw()}
+ };
+ el('np89EditorForm').onsubmit=async ev=>{
+  ev.preventDefault();if(e.busy||np89Edit!==e)return;
+  const title=name.value.trim();e.names[e.kind]=name.value;
+  if(timed){e.start=el('np89Start').value;e.end=el('np89End').value}
+  if(!title||title.length>95||/[\u0000-\u001f]/.test(title)){e.error='กรอกชื่อไม่เกิน 95 ตัวอักษร';draw();return}
+  e.busy=true;e.error='';draw();
+  let err='';
+  try{if(timed)err=await np89SaveTimed(e,title);else np89SaveNote(e.day,title,e.noteId)}
+  catch(error){err=error?.name==='QuotaExceededError'?'พื้นที่บันทึกในเครื่องไม่พอ':error?.message||'บันทึกไม่ได้ กรุณาลองใหม่'}
+  e.busy=false;if(np89Edit!==e||tab!=='settings')return;
+  if(err){e.error=err;draw();return}np89Return(e.day,true);
+ };
+}
+function np89Settings(){
+ const e=np89Edit;
+ if(!e||e.day!==date){np89Edit=null;settings();return}
+ if(e.kind!=='plan'){np89EditorScreen(e);return}
+ settings();
+ if(mode49==='main'){
+  const toolbar=document.createElement('div');toolbar.className='tile';
+  toolbar.innerHTML='<div class="np89-edit-head"><button id="np89Back" type="button" aria-label="กลับปฏิทิน">‹</button><span class="np89-menu-caption">เลือกประเภท</span></div>'+np89Tabs(e);
+  root.prepend(toolbar);np89BindModes(e);
+ }
+}
+
+function calendar(){let y=+date.slice(0,4),mo=+date.slice(5,7),first=date.slice(0,7)+'-01',num=new Date(y,mo,0).getDate(),off=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;
+ const month=first.slice(0,7), events=np89MonthEvents(month), list=[...events].sort(([a],[b])=>a.localeCompare(b)).flatMap(([,rows])=>rows);
+ const ticker=list.length?`<button class="np89-ticker" id="np89Ticker" type="button"><span class="np89-ticklabel">${month===localDay(new Date()).slice(0,7)?'เดือนนี้':'นัดเดือน '+mo}</span><span class="np89-slide"></span></button>`:'';
+ root.innerHTML=`<h2 class="np89-title">ปฏิทินชีวิต${ticker}</h2><div class="line"><button id="prevM">‹</button><b>${date.slice(0,7)}</b><button id="nextM">›</button></div><div class="cal">${['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:num},(_,i)=>{let k=first.slice(0,8)+String(i+1).padStart(2,'0'),count=events.get(k)?.length??0;
+ return `<button data-date="${k}" class="${k===date?'sel':''}" aria-label="${np89Short(k)} · ${dayTypes[kinds[k]]?.[0]||'ยังไม่ระบุ'}${count?' · นัดหรือวันสำคัญ '+count+' รายการ':''}">${i+1}<br><span style="color:${dayTypes[kinds[k]]?.[1]||'#344354'}" aria-hidden="true">●</span>${count?`<span class="np89-count" aria-hidden="true">${count}</span>`:''}</button>`}).join('')}</div><div class="tile line"><b>${date}</b><small>${dayTypes[kinds[date]]?.[0]||'ยังไม่ระบุ'}</small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><button id="editD" class="primary timeAction52"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ตั้งเวลา / จัดกิจกรรม</span><span aria-hidden="true">›</span></button><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};np89Ticker(month,list);
+ root.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{const scroll=root.scrollTop;date=b.dataset.date;draw();root.scrollTop=scroll;np89PopupShow(date,events.get(date))});
+ async function setDayKind(kind){
  if(usesRemoteSchedule()&&kind===3){
   const local=store.dayTypes??={};
   local[date]=3;
@@ -374,7 +615,7 @@ const dayTypes=[["ทำงาน","#38bdf8","◈"],["วันหยุด","#4
  store.dayTypes=kinds;persist();draw();
 }
 root.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>setDayKind(+b.dataset.kind));
-el('clearKind').onclick=()=>setDayKind(null);el('editD').onclick=()=>{tab='settings';page=0;cycleDraft=null;cycleEdit=-1;draw()};el('watchD').onclick=()=>{tab='watch';draw()}}
+el('clearKind').onclick=()=>setDayKind(null);el('editD').onclick=np89EditOpen;el('watchD').onclick=()=>{tab='watch';draw()}}
 function carryCandidate(k){let prev=add(k,-1);if(data[prev]||store.roster[prev]||plan(prev).some(a=>a.on)||store.dayTypes?.[prev]!==undefined)return null;let p=plan(k).map(a=>({...a,on:a.on&&minute(a.e)<minute(a.s)&&minute(a.e)>0}));return p.some(a=>a.on)?p:null}function addCarry(k){let p=carryCandidate(k);if(!p)return false;let prev=add(k,-1);data[prev]=p;if(calc(prev).over||calc(k).over){delete data[prev];return false}save();return true}function timeSelect(id,value){let [h,m]=value.split(':');const opts=(n,v)=>Array.from({length:n},(_,i)=>{let t=String(i).padStart(2,'0');return `<option value="${t}" ${t===v?'selected':''}>${t}</option>`}).join('');return `<div class="timepick"><select id="${id}h" aria-label="${id==='st'?'ชั่วโมงเริ่ม':'ชั่วโมงสิ้นสุด'}">${opts(24,h)}</select><span>:</span><select id="${id}m" aria-label="${id==='st'?'นาทีเริ่ม':'นาทีสิ้นสุด'}">${opts(60,m)}</select></div>`}function getTime(id){return el(id+'h').value+':'+el(id+'m').value}function stamp(m){return new Date(m*60000).toISOString().slice(0,10).slice(5).replace('-','/')+' '+fmt((m%1440+1440)%1440)}
 function majority(a){let mid=(Math.floor(a.start/1440)+1)*1440,first=Math.min(a.end,mid)-a.start,second=a.end-a.start-first;if(!second)return '';return 'หลัก '+new Date((second>first?mid:a.start)*60000).toISOString().slice(5,10)+' '+Math.round(Math.max(first,second)/(a.end-a.start)*100)+'%'}
 function cycleError(c){let total=cycleTotal(c);if(!c.items.some(a=>a.v>0))return 'เพิ่มระยะเวลากิจกรรมอย่างน้อยหนึ่งรายการ';if(total>1440)return 'เกิน 24 ชั่วโมง '+fmt(total-1440);if(c.items.some(a=>a.v&&!a.n.trim()))return 'ระบุชื่อกิจกรรม';let other=Object.values(cycles).filter(x=>x.date!==c.date).flatMap(cycleEvents),own=cycleEvents(c);for(let a of own)for(let b of other){let d=new Date(),now=dayBase(localDay(d))+d.getHours()*60+d.getMinutes(),st=Math.max(a.start,b.start,now),en=Math.min(a.end,b.end);if(st<en)return 'ชน '+a.n+' / '+b.n+' · '+stamp(st)+'–'+stamp(en)}return ''}
@@ -473,7 +714,7 @@ function report76(){
 root.innerHTML=`<h2>เข้าใจชีวิต <small>· LIFE INSIGHT</small></h2><div class="line">${[7,30,365].map(x=>`<button data-period="${x}" class="${period===x?'primary':''}">${x} วัน</button>`).join('')}</div><div class="sub">ถึง ${date} · เวลาตามแผน ไม่ใช่เวลาที่ทำจริง</div><div class="tile insightTop73"><svg viewBox="0 0 130 130" width="125" height="125">${arcs}<text x="65" y="62" text-anchor="middle" fill="#edf7ff" font-size="25" font-weight="bold">${Math.round(n/period*100)}%</text><text x="65" y="77" text-anchor="middle" fill="#a9c4d4" font-size="10">วันที่มีแผน</text></svg><div><b>${n}/${period} วันมีแผน</b><div>จัดสรร ${h(allocated)} ชม.</div><div>ยังไม่จัดสรร ${h(a.free)} ชม.</div><small>ไม่มีข้อมูล ${h(a.unknown)} ชม.</small></div></div><div class="tile"><b>สิ่งที่ควรสังเกต</b>${tips.map(t=>`<div class="sub" style="margin-top:5px">• ${t}</div>`).join('')}</div><h2>เวลาไปอยู่ที่ไหน <small>แตะดูรายละเอียด</small></h2><div class="insightGrid73">${defs.map((d,i)=>`<button data-group73="${i}" class="tile insightCard73" style="border-left:3px solid ${d[1]}"><small style="color:${d[1]}">● ${d[0]}</small><b style="color:${d[1]}">${n?(a.sum[i]/total*100).toFixed(1)+'%':'—'}</b><small style="color:${d[1]}">${n?h(a.sum[i])+' ชม. · '+avg(i).toFixed(1)+' ชม./วันที่มีแผน':'ยังไม่มีข้อมูล'}</small></button>`).join('')}</div>${insightGroup73>=0?`<div class="tile" id="groupDetail73"><div class="line"><b style="color:${defs[insightGroup73][1]}">${defs[insightGroup73][0]}</b><button id="close73">ปิด</button></div><small>${defs[insightGroup73][2]}</small>${[...a.detail[insightGroup73]].map(([name,v])=>`<div class="line"><span style="color:${v.c}">● ${esc(name)}</span><b style="color:${v.c}">${h(v.m)} ชม.</b></div>`).join('')||'<div class="sub">ไม่มีกิจกรรมในหมวดนี้ตามแผน</div>'}<small>${delta(insightGroup73)}</small></div>`:''}<h2>เทียบเป้าหมายต่อวัน</h2><div class="tile">${[[0,'งาน',goals.work],[1,'นอนตามแผน',goals.sleep]].map(([i,t,g])=>`<div class="line"><span style="color:${defs[i][1]}">${t}</span><b style="color:${defs[i][1]}">${n?avg(i).toFixed(1):'—'} / ${g} ชม.</b></div><div class="sub">${delta(i)}</div>`).join('')}<div class="line"><span>ส่วนตัว / สุขภาพ</span><b>${n?((a.sum[4]+a.sum[6])/60/n).toFixed(1):'—'} / ${goals.personal} ชม.</b></div><button id="goal73">ปรับเป้าหมาย</button></div><div class="tile"><b style="color:${defs[1][1]}">นอนจริงที่บันทึก</b><div>${actual===null?'ยังไม่มีข้อมูล':actual.toFixed(1)+' ชม./วันที่บันทึก'}</div><small>${logs.length} วัน · แยกจากตารางตามแผน</small></div>`;
 root.querySelector('.insightTop73').insertAdjacentHTML('afterend',report76());root.querySelector('.insightTop73').hidden=true;root.querySelector('.insightGrid73').hidden=true;root.querySelector('.insightGrid73').previousElementSibling.hidden=true;
 root.querySelectorAll('[data-period]').forEach(x=>x.onclick=()=>{period=+x.dataset.period;insightGroup73=-1;draw()});root.querySelectorAll('[data-group73]').forEach(x=>x.onclick=()=>{insightGroup73=+x.dataset.group73;draw();el('groupDetail73').scrollIntoView({block:'nearest'})});if(el('close73'))el('close73').onclick=()=>{insightGroup73=-1;draw()};el('goal73').onclick=()=>{root.innerHTML=`<h2>เป้าหมายชีวิต</h2>${[['work','งานไม่เกิน'],['sleep','นอนอย่างน้อย'],['personal','ส่วนตัว / สุขภาพอย่างน้อย']].map(([k,t])=>`<div class="tile line"><label>${t} (ชม.)</label><input id="goal_${k}" type="number" min="0" max="24" step="0.5" value="${goals[k]}" style="width:85px"></div>`).join('')}<button id="goalSave73" class="primary">บันทึกเป้าหมาย</button><button id="goalBack73">กลับ</button><div id="goalMsg73" class="msg"></div>`;el('goalBack73').onclick=draw;el('goalSave73').onclick=()=>{let g=Object.fromEntries(['work','sleep','personal'].map(k=>[k,Number(el('goal_'+k).value)]));if(Object.values(g).some(x=>!Number.isFinite(x)||x<0||x>24)){el('goalMsg73').textContent='ระบุ 0–24 ชม.';return}store.goals50=g;persist();draw()}}}
-function draw(){root.dataset.view=tab;tabs();({watch,cal:calendar,settings,stats,action:actionPage50}[tab])();if(tab==='settings'&&mode49==='more'&&root.querySelector('#backup54'))walkSettings82();if(tab==='stats'){
+function draw(){if(tab!=='cal')clearTimeout(np89Timer);if(tab!=='settings')np89Edit=null;root.dataset.view=tab;tabs();({watch,cal:calendar,settings:np89Settings,stats,action:actionPage50}[tab])();if(tab==='settings'&&mode49==='more'&&root.querySelector('#backup54'))walkSettings82();if(tab==='stats'){
  if(usesRemoteSchedule()&&connectedActual.length){
   const from=dayBase(add(date,1-period)),until=dayBase(date)+1440;
   const rows=connectedActual.filter(a=>a.start<until&&a.start+a.minutes>from);
