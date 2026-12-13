@@ -124,7 +124,53 @@ html,body{background:#030b13;color:#eafaff;color-scheme:dark}#life31{background:
 #life31 .page[data-view=cal] button.np91-more{display:inline-grid;place-items:center;min-width:24px;height:20px;min-height:0;padding:0 3px;line-height:1;margin:0;color:#c6f5ff;border:1px solid #406779;background:#163849;border-radius:5px;font-size:10px;flex:none}
 #life31 .np91-poprow{display:block;font-size:13px;padding:5px 1px;color:#c7ecff;white-space:nowrap;font-weight:680}
 @media(max-width:339px){#life31 .page[data-view=cal] .np91-day-info{column-gap:4px}#life31 .page[data-view=cal] .np91-day-info .np91-kind-label{font-size:11px}}
-</style><style>#life31 .page[data-view=watch] .np92-tonight{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style></head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R092</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
+</style><style>#life31 .page[data-view=watch] .np92-tonight{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><style>#life31 .page[data-view=watch] .monitor .np93FreeLabel{font-size:clamp(9.5px,2.85vw,12px);font-weight:750;line-height:1.25;white-space:nowrap;max-width:100%;font-variant-numeric:tabular-nums}
+#life31 .page[data-view=watch] .monitor[data-free]:focus-visible{outline:2px solid #75e2d4;outline-offset:-3px}
+#np93FreeDialog{--np93-activity:#d946ef;box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(360px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 20px);padding:13px;border:1px solid #508b96;border-radius:17px;background:#102a39;color:#eefaff;box-shadow:0 16px 42px #0008;font-family:system-ui,sans-serif;color-scheme:dark;overscroll-behavior:contain}
+#np93FreeDialog::backdrop{background:#04111a97}
+#np93FreeDialog form{display:grid;gap:7px;margin:0}
+#np93FreeDialog h2{font-size:21px;line-height:1.2;margin:0;outline:none;color:#f2faff}
+#np93FreeDialog .np93FreeHeader{display:flex;gap:5px;align-items:center;justify-content:space-between}
+#np93FreeDialog .np93FreeHeader span{font-size:11px;font-weight:700;color:#b4ede3;white-space:nowrap;background:#173c47;border:1px solid #397077;border-radius:7px;padding:3px 7px}
+#np93FreeRange{font-size:13px;color:#a8decf;margin:0 0 2px;line-height:1.35}
+#np93FreeRange b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#np93FreeDialog .np93FreeHero{display:grid;grid-template-columns:1fr 1fr;background:#0b202d;border:1px solid #37586d;border-radius:10px;padding:7px 9px}
+#np93FreeDialog .np93FreeHero div+div{border-left:1px solid #37586d;padding-left:10px}
+#np93FreeDialog .np93FreeHero small{display:block;font-size:12px;font-weight:650;color:#b6d5e4}
+#np93FreeDialog .np93FreeHero output{color:#a5c5d6;display:block;font-size:27px;line-height:1.13;font-weight:850;font-variant-numeric:tabular-nums}
+#np93FreeDialog .np93FreeHero #np93FreeBegin{color:#f0fcff;font-size:30px}
+#np93FreeDialog label{color:#d6eaf3;font-size:13px;font-weight:680;line-height:1.2}
+#np93FreeDialog .np93FreeBlock{min-width:0}
+#np93FreeDialog .np93FreeBlock>label{display:block}
+#np93FreeDialog .np93FreeTicks{display:flex;justify-content:space-between;gap:5px;color:#abc9d8;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1}
+#np93FreeDialog .np93FreeName{padding:5px 8px;border-left:3px solid var(--np93-activity);border-radius:7px;background:#16323d;display:grid;gap:3px;min-width:0}
+#np93FreeDialog .np93FreeName>label{color:var(--np93-activity)}
+#np93FreeDialog #np93FreeName,#np93FreeDialog select{box-sizing:border-box;width:100%;min-width:0;height:38px;margin:0;padding:4px 8px;border:1px solid #3c5e72;border-radius:8px;background:#0a212e;color:var(--np93-activity);font-size:16px;font-family:inherit}
+#np93FreeDialog #np93FreeName::placeholder{color:#aac3ce;opacity:1}
+#np93FreeDialog .np93Category{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px}
+#np93FreeDialog select{height:36px}
+#np93FreeDesc{color:var(--np93-activity);font-size:11px;font-weight:680;margin:0;overflow-wrap:anywhere}
+#np93FreeDialog .np93LengthLine{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+#np93FreeLength{color:var(--np93-activity);font-weight:800;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#np93FreeDialog .np93FreeHint{margin-top:4px;color:#b1ccd9;font-size:11px;line-height:1.2}
+#np93FreeDialog input[type=range]{--np93-fill:#81e7d4;appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;box-sizing:border-box;margin:0;padding:0;border:none;border-radius:4px;background:transparent;accent-color:var(--np93-fill);touch-action:pan-y;cursor:pointer}
+#np93FreeDialog input.np93Duration{--np93-fill:var(--np93-activity)}
+#np93FreeDialog input[type=range]:focus-visible{outline:2px solid #c6fff3}
+#np93FreeDialog input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:5px;background:linear-gradient(90deg,var(--np93-fill) 0 var(--np93-pct,0%),#345666 var(--np93-pct,0%) 100%)}
+#np93FreeDialog input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:23px;height:23px;margin-top:-8px;border:1px solid #c9fff0;border-radius:50%;background:var(--np93-fill);box-shadow:0 1px 4px #0008}
+#np93FreeDialog input.np93Duration::-webkit-slider-runnable-track{height:14px}
+#np93FreeDialog input.np93Duration::-webkit-slider-thumb{width:18px;height:25px;margin-top:-5.5px;border-radius:5px;border-color:#f0f5ef;background:repeating-linear-gradient(90deg,var(--np93-fill) 0 4px,#172e3999 4px 5px,var(--np93-fill) 5px 8px)}
+#np93FreeDialog input[type=range]::-moz-range-track{height:7px;border-radius:5px;background:linear-gradient(90deg,var(--np93-fill) 0 var(--np93-pct,0%),#345666 var(--np93-pct,0%) 100%)}
+#np93FreeDialog input[type=range]::-moz-range-thumb{width:23px;height:23px;border:1px solid #d8fff5;border-radius:50%;background:var(--np93-fill)}
+#np93FreeDialog input.np93Duration::-moz-range-track{height:14px}
+#np93FreeDialog input.np93Duration::-moz-range-thumb{width:18px;height:25px;border-radius:5px}
+#np93FreeError{color:#ffb4bf;font-size:12px;margin:0}
+#np93FreeError:empty{display:none}
+#np93FreeDialog .np93FreeButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+#np93FreeDialog button{box-sizing:border-box;min-height:44px;margin:0;border-radius:9px;border:1px solid #3c5e72;background:#143044;color:#ddebfa;font:700 15px system-ui,sans-serif}
+#np93FreeDialog #np93FreeSave{background:#86edda;color:#122d35;border-color:#86edda}
+#np93FreeDialog button:disabled{opacity:.56}
+</style></head><body><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R093</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
 (()=>{const el=id=>document.getElementById(id), root=el('lPage'), localDay=d=>usesRemoteSchedule()?bangkokDay(d):[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'), nowDate=()=>localDay(new Date()), add=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*86400000).toISOString().slice(0,10), minute=x=>{let [h,m]=x.split(':').map(Number);return h*60+m}, fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), colors=['#38bdf8','#51e2af','#f59e42','#f59e42','#e7b858','#f08b9a','#e88c55','#e78ae9','#7b9ef9','#c6dc69','#ff796c','#24c7c9'], labels=['ทำงาน','นอน','เดินทางไป','เดินทางกลับ','กิจวัตร','ดูแลตัวเอง','ธุระ','กิจกรรม 1','กิจกรรม 2','กิจกรรม 3','กิจกรรม 4','กิจกรรม 5'], starts=['09:00','23:00','08:00','17:00','07:00','18:00','19:00','20:00','20:30','21:00','21:30','22:00'], ends=['17:00','07:00','09:00','18:00','08:00','19:00','20:00','20:30','21:00','21:30','22:00','22:30'];let data=store.life31||{},repeat=store.lifeRepeat36||null,date=nowDate(),tab='watch',page=0,edit=-1,period=7,draft=null;let cycles=store.cycles46||{},cycleDraft=null,cycleEdit=-1;
 let scheduleLink=null,linkedView=false,linkVersion=null,linkPending=false,connectedActual=[];
 try{linkPending=localStorage.getItem('vita365-connected-r086')==='linked'}catch{}
@@ -442,15 +488,142 @@ function np92Bar(runs){
  }).join('');
 }
 function np92TileName(p,i){
+ if(p.free){const {minutes}=np93FreeBounds(date,p,appMinutes(new Date()))??{minutes:0};return '<span class="np93FreeLabel">ว่าง '+np93FreeText(minutes,true)+' ＋</span>';}
  const tonight=i>0&&p.s>=18*60&&p.s<1440&&!p.free&&!p.unknown&&p.c===defs74[1][1]&&/^นอน(?:$|\s|หลับ)/.test(p.n.trim());
  if(tonight)return '<span class="np92-tonight">นอนคืนนี้ · '+fmt(p.s)+'</span>';
  return esc(p.n)+(p.free?' +':'');
 }
 
+function np93FreeBounds(day,p,n) {
+ if(!p?.free||p.unknown||!Number.isInteger(p.s)||!Number.isInteger(p.e))return null;
+ const off=Math.floor(p.s/1440)*1440,start=Math.max(p.s,n),end=Math.min(p.e,off+1440);
+ return start<end?{day:add(day,off/1440),start:start-off,end:end-off,minutes:end-start}:null;
+}
+function np93FreeText(minutes,short=false){
+ const h=Math.floor(minutes/60),m=minutes%60;
+ return (h?h+' ชม.':'')+(h&&m?' ':'')+(m?m+(short?' น.':' นาที'):'');
+}
+function np93CheckValues(slot,startText,mText,now){
+ if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(startText)||!/^\d+$/.test(mText))
+  return {error:'ระบุเวลาเริ่มและจำนวนนาที'};
+ const start=minute(startText),minutes=Number(mText),end=start+minutes;
+ if(!Number.isInteger(minutes)||minutes<1)return {error:'ใส่ระยะเวลาอย่างน้อย 1 นาที'};
+ if(start<slot.start||end>slot.end)return {error:'เลือกเวลาให้อยู่ในช่วงว่างของการ์ดนี้'};
+ if(dayBase(slot.day)+start<now)return {error:'เวลาเริ่มผ่านไปแล้ว กรุณาเลือกเวลาใหม่'};
+ return {start,end,minutes};
+}
+async function np93SaveFree(slot,values,title,group){
+ const base=dayBase(slot.day),abs=base+values.start,currentMinute=nowMinute();
+ if(abs<currentMinute)return 'เวลาเริ่มผ่านไปแล้ว กรุณาเลือกเวลาใหม่';
+ const draft=fixedDraft(slot.day);
+ if(allFor(draft).some(x=>x.start<base+values.end&&x.end>abs))return 'ช่วงนี้มีคิวเพิ่มแล้ว กรุณาเลือกเวลาใหม่';
+ draft.items.push({i:[0,1,2,4,5,8,7,11][group],n:title,offset:values.start,v:values.minutes,group74:group,locked:false});
+ const err=fixedErr(draft);
+ if(err)return err;
+ if(usesRemoteSchedule())return await saveCycle(draft);
+ const snap=np89Persisted(),saved=snap.cycles46??{};
+ if(JSON.stringify(saved)!==JSON.stringify(cycles))return 'ตารางในเครื่องเปลี่ยนแล้ว กรุณาเปิดหน้านี้ใหม่';
+ const next={...saved,[slot.day]:draft};
+ localStorage.setItem(key,JSON.stringify({...snap,cycles46:next}));
+ store.cycles46=next;cycles=next;return '';
+}
+function np93MaxStart(slot,length){return slot.end-length}
+function np93LastMinute(abs){return (Math.floor(abs/1440)+1)*1440}
+function np93SuggestedGroup(name){
+ name=name.trim();
+ if(/^(?:ขับรถ|เดินทาง|นั่งรถ|ขึ้นรถ|บิน)/.test(name))return 2;
+ if(/^(?:นอน|เข้านอน|งีบ|หลับ)/.test(name))return 1;
+ if(/^(?:ฟิตเนส|ออกกำลังกาย|วิ่ง|เดินเล่น|พักผ่อน|กาแฟ|คาเฟ่)/.test(name))return 4;
+ if(/^(?:ประชุม|ทำงาน|เขียนงาน|ตัดคลิป)/.test(name))return 0;
+ if(/^(?:อาบน้ำ|เตรียมตัว|ทำอาหาร|ทานอาหาร|กินข้าว|ทำความสะอาด)/.test(name))return 3;
+ if(/^(?:นัด|ไปหาหมอ)/.test(name))return 6;
+ return group74({i:11,n:name});
+}
+function np93SliderValue(lo,hi,val){
+ if(!Number.isInteger(lo)||!Number.isInteger(hi)||hi<lo)return lo;
+ return Math.min(hi,Math.max(lo,Number.isFinite(val)?Math.round(val):lo));
+}
+function np93OpenFree(slot){
+ if(!slot||el('np93FreeDialog')?.open)return;
+ const dlg=document.createElement('dialog');dlg.id='np93FreeDialog';dlg.setAttribute('aria-labelledby','np93FreeTitle');
+ dlg.setAttribute('aria-describedby','np93FreeRange');
+ const dayText=slot.day===nowDate()?'วันนี้':new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(slot.day+'T00:00:00Z'));
+ dlg.innerHTML=`<form id="np93FreeForm" novalidate>
+ <div class="np93FreeHeader"><h2 id="np93FreeTitle" tabindex="-1" autofocus>แทรกด่วน</h2><span>เฉพาะช่วงว่าง</span></div>
+ <p id="np93FreeRange">${dayText} · ล็อกช่วง <b>${fmt(slot.start)}–${fmt(slot.end)}</b></p>
+ <div class="np93FreeHero"><div><small>เวลาเริ่ม</small><output id="np93FreeBegin" for="np93FreeStart"></output></div><div><small>เวลาจบ</small><output id="np93FreeEnd" for="np93FreeStart np93FreeMinutes"></output></div></div>
+ <section class="np93FreeBlock">
+ <label for="np93FreeStart">เลื่อนเวลาเริ่ม</label>
+ <input id="np93FreeStart" class="np93Start" type="range" step="1">
+ <div class="np93FreeTicks"><span id="np93StartMin"></span><span id="np93StartMax"></span></div>
+ </section>
+ <section class="np93FreeName">
+ <label for="np93FreeName">ชื่อกิจกรรม</label>
+ <input id="np93FreeName" maxlength="95" placeholder="เช่น อ่านหนังสือ" autocomplete="off">
+ <div class="np93Category"><label for="np93FreeGroup">หมวด</label><select id="np93FreeGroup">${choices74(7)}</select></div>
+ <p id="np93FreeDesc"></p>
+ </section>
+ <section class="np93FreeBlock">
+ <div class="np93LengthLine"><label for="np93FreeMinutes">ปรับความยาวกิจกรรม</label><output id="np93FreeLength" for="np93FreeMinutes"></output></div>
+ <div class="np93DurationTrack"><input id="np93FreeMinutes" class="np93Duration" type="range" step="1"></div>
+ <div class="np93FreeTicks"><span id="np93LenStart"></span><span>${fmt(slot.end)}</span></div>
+ <div class="np93FreeHint">ลากขอบขวาเพื่อยืด–หด เวลาเริ่มคงเดิม</div>
+ </section>
+ <p id="np93FreeError" role="status"></p>
+ <div class="np93FreeButtons"><button type="button" id="np93FreeCancel">ยกเลิก</button><button type="submit" id="np93FreeSave">บันทึก</button></div>
+ </form>`;
+ document.body.append(dlg);
+ const name=el('np93FreeName'),start=el('np93FreeStart'),dur=el('np93FreeMinutes'),group=el('np93FreeGroup'),error=el('np93FreeError'),save=el('np93FreeSave'),cancel=el('np93FreeCancel');
+ let busy=false,success=false,groupPicked=false,st=slot.start,len=Math.min(30,slot.minutes);
+ const minNow=()=>Math.max(slot.start,nowMinute()-dayBase(slot.day));
+ const pct=(lo,hi,val)=>hi>lo?Math.min(100,Math.max(0,(val-lo)*100/(hi-lo))):0;
+ const range=(e,lo,hi,val,p,aria)=>{
+  e.min=String(lo);e.max=String(Math.max(lo,hi));e.value=String(val);e.disabled=busy||hi<=lo;
+  e.style.setProperty('--np93-pct',p+'%');e.setAttribute('aria-valuetext',aria);
+ };
+ const render=(show=false)=>{
+  const lo=minNow(),hi=np93MaxStart(slot,len),end=st+len,room=slot.end-st;
+  range(start,Math.min(lo,hi),hi,st,pct(lo,hi,st),fmt(st));
+  range(dur,1,room,len,pct(0,room,len),np93FreeText(len));
+  const g=Number(group.value);
+  dlg.style.setProperty('--np93-activity',defs74[g][1]);
+  el('np93FreeDesc').textContent=defs74[g][2];
+  el('np93FreeBegin').textContent=fmt(st);el('np93FreeEnd').textContent=fmt(end);
+  el('np93StartMin').textContent=fmt(Math.min(lo,slot.end));el('np93StartMax').textContent=hi>=lo?fmt(hi):'—';
+  el('np93LenStart').textContent=fmt(st);el('np93FreeLength').textContent=np93FreeText(len);
+  const v=np93CheckValues(slot,fmt(st),String(len),nowMinute());
+  error.textContent=show?(v.error||''):'';
+  save.disabled=busy||!!v.error||!name.value.trim();
+  return v;
+ };
+ name.oninput=()=>{if(!groupPicked)group.value=String(np93SuggestedGroup(name.value));render(true)};
+ group.onchange=()=>{groupPicked=true;render(true)};
+ start.oninput=()=>{if(minNow()<=np93MaxStart(slot,len))st=np93SliderValue(minNow(),np93MaxStart(slot,len),Number(start.value));render(true)};
+ dur.oninput=()=>{len=np93SliderValue(1,slot.end-st,Number(dur.value));render(true)};
+ cancel.onclick=()=>{if(!busy)dlg.close('cancel')};
+ dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ dlg.addEventListener('close',()=>{
+  dlg.remove();if(tab==='watch')watch();
+  if(!success)root.querySelector('[data-free][data-np93-range="'+slot.day+'|'+slot.end+'"]')?.focus({preventScroll:true});
+ });
+ el('np93FreeForm').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const v=render(true),title=name.value.trim(),g=Number(group.value);
+  if(v.error||!title||!Number.isInteger(g)||g<0||g>=defs74.length)return;
+  busy=true;save.disabled=cancel.disabled=name.disabled=group.disabled=true;start.disabled=dur.disabled=true;save.textContent='กำลังบันทึก…';
+  let fail='';
+  try{fail=await np93SaveFree(slot,v,title,g)}catch{fail='บันทึกไม่ได้ ตารางเดิมยังไม่เปลี่ยน'}
+  busy=false;
+  if(fail){save.textContent='บันทึก';cancel.disabled=name.disabled=group.disabled=false;render(false);error.textContent=fail;return}
+  success=true;dlg.close('saved');
+ };
+ render();dlg.showModal();el('np93FreeTitle').focus({preventScroll:true});
+}
+
 function watch(){const restoreConfirmFocus=document.activeElement?.id==='noiporHomeConfirm';let saved69=['.legend','.wxmeta58'].map(q=>root.querySelector(q)?.scrollLeft||0);let d=new Date(),live=date===localDay(d),m=calc(date,live),n=appMinutes(d),cur=live?calc(date,false).slots[n]||[]:[],active=cur[0],next=m.a.find(p=>p.s>n),w=m.a.find(p=>p.i===0&&p.e>n),sl=m.a.find(p=>p.i===1&&p.e>n),remain=m.slots.slice(n).filter(x=>!x.length).length;let svg='<defs><radialGradient id="lface"><stop stop-color="#123c4c"/><stop offset="1" stop-color="#06131e"/></radialGradient><linearGradient id="rim56" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ef1ff"/><stop offset=".35" stop-color="#173d53"/><stop offset=".72" stop-color="#1b5067"/><stop offset="1" stop-color="#60ecfa"/></linearGradient></defs><circle cx="170" cy="170" r="166" fill="#071723" stroke="url(#rim56)" stroke-width="1.5"/><circle cx="170" cy="170" r="142" fill="none" stroke="#285367"/><circle cx="170" cy="170" r="114" fill="none" stroke="#304453" stroke-width="43"/><circle cx="170" cy="170" r="89" fill="url(#lface)" stroke="#45b9c8" stroke-width="1.5"/>' ;for(let i=0;i<120;i++){let a=i*Math.PI/60;svg+=`<line x1="${170+145*Math.sin(a)}" y1="${170-145*Math.cos(a)}" x2="${170+(i%5?142:138)*Math.sin(a)}" y2="${170-(i%5?142:138)*Math.cos(a)}" stroke="${i%5?'#36566c':'#c3d7e4'}"/>`}const np92Visual=np92Runs(m.slots,dayBase(localDay(d))+n);for(const p of np92Visual)if(!p.gap)svg+=np92Arc(p);svg+=np92StateSeams(np92Visual);svg+=marks60(m.slots);for(let h of [0,3,6,9,12,15,18,21]){let a=h*Math.PI/12;svg+=`<text x="${170+157*Math.sin(a)}" y="${174-157*Math.cos(a)}" fill="#d9f4ff" font-size="13" font-weight="600" text-anchor="middle">${String(h).padStart(2,'0')}</text>`}if(live){let a=n/1440*Math.PI*2;svg+=`<line x1="${170+108*Math.sin(a)}" y1="${170-108*Math.cos(a)}" x2="${170+158*Math.sin(a)}" y2="${170-158*Math.cos(a)}" stroke="white" stroke-width="3"/><circle cx="${170+158*Math.sin(a)}" cy="${170-158*Math.cos(a)}" r="4" fill="white"/>`}let status=live?(cur.length>1?'เวลาทับซ้อน':active?active.n:hasPlan(date)?'เวลายังไม่ได้จัดสรร':'ยังไม่มีแผน'):'แผนวันที่เลือก';if(active)svg+=`<g transform="translate(160 99) scale(.83)" fill="none" stroke="${active.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon60(active.n,active.i)}</g>`;svg+=`<text x="170" y="130" fill="#91b0c9" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="2">LIFE WATCH</text><text x="170" y="181" fill="#f2faff" font-size="49" font-weight="900" text-anchor="middle">${live?fmt(n):'24H'}</text><text x="170" y="207" fill="${active?.c||'#51e2af'}" font-size="14" font-weight="700" text-anchor="middle">${esc(status.length>23?status.slice(0,22)+"…":status)}</text>`;svg+=walkRing78();let seq=timeline(date,n), tiles=live?seq.slice(0,3):[];
  const confirmable=!!(live&&active&&cur.length===1&&tiles[0]&&!tiles[0].free&&!tiles[0].unknown);
  const confirmed=confirmable&&Object.hasOwn(noiporConfirmRead(),noiporConfirmKey(active));
- root.innerHTML=datebar()+`<div class="watch58"><div class="dial"><svg viewBox="0 0 340 340">${svg}</svg></div>${wxHTML58()}</div>${wxMeta58()}<div class="legend" tabindex="0" aria-label="คำอธิบายสี ปัดซ้ายขวาเพื่อดูทั้งหมด">${[...new Map(m.a.map(a=>[a.i+'|'+a.n,a])).values()].map(a=>`<span style="color:${a.c}"><svg class="legend-icon60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon60(a.n,a.i)}</svg> ${esc(a.n)}</span>`).join('')}<span><i style="display:inline-block;width:9px;height:9px;background:#344354;border:1px solid #9ab1c4;border-radius:50%;margin-right:3px"></i>ว่าง</span></div><div class="tiles">${live?Array.from({length:3},(_,i)=>{let p=tiles[i];return `<button class="tile monitor" ${p?.free?'data-free="'+i+'"':i===0&&active&&cur.length===1?'data-active50="1"':''}>${i===0&&confirmed?'<span class="noipor-lamp-pair" aria-hidden="true"><i style="--lamp:#41e0aa"></i><i style="--lamp:#41e0aa"></i></span>':`<i style="--lamp:${!p||p.unknown?'#536174':i===0?'#41e0aa':'#ff626b'}"></i>`}<small>${!p||p.unknown?"—":i===0?"เหลืออีก":"เริ่มใน"}</small><b style="color:${p?.c||'#9ab1c4'}">${p&&!p.unknown?fmt(Math.max(0,(i===0?p.e:p.s)-n)):'—'}</b><small style="color:${p?.c||'#9ab1c4'}">${p?np92TileName(p,i):'—'}</small></button>`}).join('')+(confirmable?`<button type="button" class="noipor-home-confirm" id="noiporHomeConfirm" aria-pressed="${confirmed}" aria-label="ยืนยันว่ากำลังทำจริง" title="${confirmed?'ยืนยันแล้ว · แตะเพื่อยกเลิก':'แตะไฟเขียวเพื่อยืนยันว่ากำลังทำจริง'}"></button>`:''):`<div class="tile"><b>${fmt(1440-m.free)}</b><small>จัดสรร</small></div><div class="tile"><b>${fmt(m.free)}</b><small>ว่าง</small></div><div class="tile"><b>${fmt(m.over)}</b><small>ทับซ้อน</small></div>`}</div><div class="tile smart56"><div class="line"><b>◷ ภาพรวมเวลา 24 ชั่วโมง</b><button id="smartPlan56">จัดเวลา ›</button></div><div class="bar56" role="img" aria-label="แถบกิจกรรม 24 ชั่วโมง${live?' · เวลาปัจจุบัน '+fmt(n):''}">${np92Bar(np92Visual)}${live?`<i class="noipor-now" aria-hidden="true" style="--noipor-now:${n/14.4}%"></i>`:''}</div><div class="scale56"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><small>${hasPlan(date)?(live?noiporFreeText(remain,n):'เวลายังไม่จัดสรร '+fmt(m.free)+' ชม.'):'ยังไม่มีแผนสำหรับวันนี้'}</small></div>${m.over?'<div class="msg">⚠ เวลาทับซ้อน</div>':m.a.some(a=>a.inferred)?'<div class="sub">ตามแผน · ช่วงเช้าอ้างอิงรูปแบบวันนี้</div>':''}`;['.legend','.wxmeta58'].forEach((q,i)=>{const a=root.querySelector(q);if(a&&saved69[i])a.scrollLeft=saved69[i]});bindDate();el("wxEnable58").onclick=wxFetch58;el('wxCity59').onclick=wxChoose59;el("smartPlan56").onclick=()=>{tab="settings";cycleDraft=null;cycleEdit=-1;draw()};const confirmButton=el('noiporHomeConfirm');
+ root.innerHTML=datebar()+`<div class="watch58"><div class="dial"><svg viewBox="0 0 340 340">${svg}</svg></div>${wxHTML58()}</div>${wxMeta58()}<div class="legend" tabindex="0" aria-label="คำอธิบายสี ปัดซ้ายขวาเพื่อดูทั้งหมด">${[...new Map(m.a.map(a=>[a.i+'|'+a.n,a])).values()].map(a=>`<span style="color:${a.c}"><svg class="legend-icon60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon60(a.n,a.i)}</svg> ${esc(a.n)}</span>`).join('')}<span><i style="display:inline-block;width:9px;height:9px;background:#344354;border:1px solid #9ab1c4;border-radius:50%;margin-right:3px"></i>ว่าง</span></div><div class="tiles">${live?Array.from({length:3},(_,i)=>{let p=tiles[i],g=np93FreeBounds(date,p,n);return `<button class="tile monitor" ${g?'data-free="'+i+'" data-np93-range="'+g.day+'|'+g.end+'" aria-haspopup="dialog" aria-label="แทรกด่วน · ว่าง '+np93FreeText(g.minutes)+'"':i===0&&active&&cur.length===1?'data-active50="1"':''}>${i===0&&confirmed?'<span class="noipor-lamp-pair" aria-hidden="true"><i style="--lamp:#41e0aa"></i><i style="--lamp:#41e0aa"></i></span>':`<i style="--lamp:${!p||p.unknown?'#536174':i===0?'#41e0aa':'#ff626b'}"></i>`}<small>${!p||p.unknown?"—":i===0?"เหลืออีก":"เริ่มใน"}</small><b style="color:${p?.c||'#9ab1c4'}">${p&&!p.unknown?fmt(Math.max(0,(i===0?p.e:p.s)-n)):'—'}</b><small style="color:${p?.c||'#9ab1c4'}">${p?np92TileName(p,i):'—'}</small></button>`}).join('')+(confirmable?`<button type="button" class="noipor-home-confirm" id="noiporHomeConfirm" aria-pressed="${confirmed}" aria-label="ยืนยันว่ากำลังทำจริง" title="${confirmed?'ยืนยันแล้ว · แตะเพื่อยกเลิก':'แตะไฟเขียวเพื่อยืนยันว่ากำลังทำจริง'}"></button>`:''):`<div class="tile"><b>${fmt(1440-m.free)}</b><small>จัดสรร</small></div><div class="tile"><b>${fmt(m.free)}</b><small>ว่าง</small></div><div class="tile"><b>${fmt(m.over)}</b><small>ทับซ้อน</small></div>`}</div><div class="tile smart56"><div class="line"><b>◷ ภาพรวมเวลา 24 ชั่วโมง</b><button id="smartPlan56">จัดเวลา ›</button></div><div class="bar56" role="img" aria-label="แถบกิจกรรม 24 ชั่วโมง${live?' · เวลาปัจจุบัน '+fmt(n):''}">${np92Bar(np92Visual)}${live?`<i class="noipor-now" aria-hidden="true" style="--noipor-now:${n/14.4}%"></i>`:''}</div><div class="scale56"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><small>${hasPlan(date)?(live?noiporFreeText(remain,n):'เวลายังไม่จัดสรร '+fmt(m.free)+' ชม.'):'ยังไม่มีแผนสำหรับวันนี้'}</small></div>${m.over?'<div class="msg">⚠ เวลาทับซ้อน</div>':m.a.some(a=>a.inferred)?'<div class="sub">ตามแผน · ช่วงเช้าอ้างอิงรูปแบบวันนี้</div>':''}`;['.legend','.wxmeta58'].forEach((q,i)=>{const a=root.querySelector(q);if(a&&saved69[i])a.scrollLeft=saved69[i]});bindDate();el("wxEnable58").onclick=wxFetch58;el('wxCity59').onclick=wxChoose59;el("smartPlan56").onclick=()=>{tab="settings";cycleDraft=null;cycleEdit=-1;draw()};const confirmButton=el('noiporHomeConfirm');
  if(confirmButton){
   if(restoreConfirmFocus)confirmButton.focus({preventScroll:true});
   confirmButton.onclick=()=>{
@@ -460,7 +633,11 @@ function watch(){const restoreConfirmFocus=document.activeElement?.id==='noiporH
    if(noiporToggleConfirm(slots[0]))watch();
   };
  }
- if(root.querySelector('[data-active50]'))root.querySelector('[data-active50]').onclick=()=>{active50=active.id;actionReturn71='watch';tab='action';draw()};root.querySelectorAll('[data-free]').forEach(b=>b.onclick=()=>{let p=tiles[+b.dataset.free],start=Math.max(n,p.s),absolute=dayBase(date)+start;let c=Object.values(cycles).find(c=>{let t=dayBase(c.date)+minute(c.start);return absolute>=t&&absolute<t+1440});date=add(date,Math.floor(start/1440));tab='settings';cycleDraft=fixedDraft(date);cycleEdit=-1;quickGap51({s:absolute,e:absolute+(p.e-start),k:date})})}
+ if(root.querySelector('[data-active50]'))root.querySelector('[data-active50]').onclick=()=>{active50=active.id;actionReturn71='watch';tab='action';draw()};root.querySelectorAll('[data-free]').forEach(b=>b.onclick=()=>{
+ const moment=new Date();if(date!==localDay(moment))return watch();
+ const freshMinute=appMinutes(moment),p=tiles[+b.dataset.free],slot=np93FreeBounds(date,p,freshMinute);
+ if(slot)np93OpenFree(slot);else watch();
+ })}
 // Monitor uses actual dated calendar events only. No inferred morning or repeating without opt-in.
 function timeline(k,n){
  let out=[];
@@ -724,7 +901,7 @@ function cycleError(c){let total=cycleTotal(c);if(!c.items.some(a=>a.v>0))return
 function nowMinute(){let d=new Date();return dayBase(localDay(d))+appMinutes(d)}
 function allFor(c){return [...Object.values(cycles).filter(x=>x.date!==c.date).flatMap(cycleEvents),...cycleEvents(c)]}
 function gaps(c,k,exclude=-1){let copy={...c,items:c.items.filter((_,i)=>i!==exclude)},base=dayBase(k),lo=Math.max(base,nowMinute()),hi=base+1440;if(lo>=hi)return [];let out=[],cursor=lo;for(let a of allFor(copy).filter(a=>a.end>lo&&a.start<hi).sort((a,b)=>a.start-b.start)){if(a.start>cursor)out.push({s:cursor,e:Math.min(a.start,hi)});cursor=Math.max(cursor,a.end);if(cursor>=hi)break}if(cursor<hi)out.push({s:cursor,e:hi});return out}
-function findTimes(c,k,len,exclude=-1){if(!Number.isInteger(len)||len<=0)return [];let lo=Math.max(dayBase(k),nowMinute()),hi=dayBase(k)+2880;if(lo>=dayBase(k)+1440)return [];let busy=allFor({...c,items:c.items.filter((_,i)=>i!==exclude)}).filter(a=>a.end>lo&&a.start<hi).sort((a,b)=>a.start-b.start),out=[],cur=lo;for(let a of [...busy,{start:hi,end:hi}]){if(a.start-cur>=len&&cur<dayBase(k)+1440){let latest=Math.min(a.start-len,dayBase(k)+1439);for(let t of [...new Set([cur,Math.ceil((cur+1)/15)*15,latest])])if(t>=cur&&t<=latest)out.push(t)}cur=Math.max(cur,a.end);if(cur>=dayBase(k)+1440)break}return [...new Set(out)].sort((a,b)=>a-b).slice(0,3)}
+function findTimes(c,k,len,exclude=-1){if(!Number.isInteger(len)||len<=0)return [];let lo=Math.max(dayBase(k),nowMinute()),hi=np93LastMinute(dayBase(k));if(lo>=hi)return [];let busy=allFor({...c,items:c.items.filter((_,i)=>i!==exclude)}).filter(a=>a.end>lo&&a.start<hi).sort((a,b)=>a.start-b.start),out=[],cur=lo;for(let a of [...busy,{start:hi,end:hi}]){if(a.start-cur>=len&&cur<dayBase(k)+1440){let latest=Math.min(a.start-len,dayBase(k)+1439);for(let t of [...new Set([cur,Math.ceil((cur+1)/15)*15,latest])])if(t>=cur&&t<=latest)out.push(t)}cur=Math.max(cur,a.end);if(cur>=dayBase(k)+1440)break}return [...new Set(out)].sort((a,b)=>a-b).slice(0,3)}
 function dayBudget(c){let base=dayBase(c.date), own=cycleEvents(c),finish=Math.max(base+2880,...own.map(a=>a.end)), all=allFor(c),now=nowMinute(),out=[];for(let b=base;b<finish;b+=1440){let k=new Date(b*60000).toISOString().slice(0,10),runs=[],free=0,used=0,past=0,over=0;for(let m=0;m<1440;m++){let active=all.filter(a=>a.start<=b+m&&a.end>b+m),locked=b+m<now, color=locked?'#202b38':active.length>1?'#ff626b':active[0]?.c||'#344354',name=locked?'ผ่านแล้ว':active.length>1?'ทับซ้อน':active[0]?.n||'ว่าง';if(locked)past++;else if(active.length){used++;if(active.length>1)over++}else free++;let last=runs.at(-1);if(last&&last.color===color&&last.name===name)last.end=m+1;else runs.push({start:m,end:m+1,color,name})}out.push({k,free,used,past,over,runs})}return out}
 function budgetHTML(c){let rows=dayBudget(c);return `<div class="daybudget" id="dayBudget"><small>เวลาที่จัดสรรได้ · ไม่นับอดีต</small>${rows.slice(0,3).map(r=>`<div class="budgetrow" data-budget-date="${r.k}"><div class="budgetlabel"><span>${r.k.slice(8)}/${r.k.slice(5,7)} · จอง ${fmt(r.used)}</span><b>ว่าง ${fmt(r.free)} · ${Math.round(r.free/1440*100)}%</b></div><div class="budgetbar">${r.runs.map(x=>`<span style="width:${(x.end-x.start)/14.4}%;background:${x.color}" title="${esc(x.name)} ${fmt(x.start)}–${fmt(x.end)}"></span>`).join('')}</div>${r.over?`<small class="budgetover">ทับซ้อน ${fmt(r.over)}</small>`:''}</div>`).join('')}<div class="budgetscale"><span>00:00</span><span>06</span><span>12</span><span>18</span><span>24:00</span></div><div class="budgetnote">เทาเข้ม = ผ่านแล้ว · เทาอ่อน = ว่าง</div></div>`}
 let simplePage=0, choosing=false, simpleDate='', editBackup=null;
@@ -739,12 +916,12 @@ function templateApply(c,name='รูปแบบล่าสุด'){let t=stor
 let mode49='main',workMode='day',edit49=null;
 let customGroup74=7;let picked51=null, category51=0, duration51=60, name51='', start51=null, quickMode51='gap';
 const library51=[['ทำงาน',0,60],['งานใช้สมาธิ',0,60],['ประชุม',0,30],['งานเอกสาร / อีเมล',0,30],['เรียน / อ่านหนังสือ',8,60],['โปรเจกต์ส่วนตัว',7,60],['พัก / ผ่อนคลาย',5,15],['ทานอาหาร',4,30],['ออกกำลังกาย',5,30],['กิจวัตร / เตรียมตัว',4,30],['ครอบครัว',7,60],['งานบ้าน / ธุระ',6,30],['เดินทาง',2,30],['งานอดิเรก / เล่นเกม',9,60],['วางแผนวันถัดไป',6,15],['นอน',1,480],['กำหนดเอง',11,60]];
-function quickGap51(g){g={...g,startLimit:g.e};if(g.e%1440===0){let next=allFor(cycleDraft).filter(a=>a.end>g.e&&a.start<g.e+1440).sort((a,b)=>a.start-b.start)[0];g={...g,e:next?Math.max(g.e,next.start):g.e+1440}}picked51=g;category51=0;customGroup74=7;duration51=Math.min(60,g.e-g.s);name51='ทำงาน';start51=g.s;quickMode51='gap';mode49='quick';draw()}
+function quickGap51(g){g={...g,startLimit:g.e};g.e=Math.min(g.e,np93LastMinute(g.s));g.startLimit=g.e;picked51=g;category51=0;customGroup74=7;duration51=Math.min(60,g.e-g.s);name51='ทำงาน';start51=g.s;quickMode51='gap';mode49='quick';draw()}
 function quickFinder51(){picked51=null;category51=0;customGroup74=7;duration51=60;name51='ทำงาน';start51=null;quickMode51='finder';mode49='quick';draw()}
 function editAbsolute51(c,a){if(a.end<=nowMinute())return;if(a.start<=nowMinute()){active50=a.id;actionReturn71='settings';tab='action';draw();return}if(a.cycle!==c.date){date=a.cycle;cycleDraft=fixedDraft(date);c=cycleDraft}let i=c.items.findIndex(x=>dayBase(c.date)+x.offset===a.start&&x.i===a.i&&x.n===a.n);if(i<0)return;edit49={idx:i,a:c.items[i]};mode49='edit';draw()}
 function planner51(c){let rows=dayBudget(c),all=allFor(c),base=dayBase(date);let gs=rows.flatMap(r=>gaps(c,r.k).map(g=>({...g,k:r.k})));let future=all.filter(a=>a.start<base+1440*rows.length&&a.end>base).sort((a,b)=>a.start-b.start);let days=rows.slice(0,3);let freeOpts=gs.map((g,i)=>`<option value="${i}">${g.k.slice(8)}/${g.k.slice(5,7)} · ${fmt(g.s-dayBase(g.k))}–${fmt(g.e-dayBase(g.k))} (${fmt(g.e-g.s)})</option>`).join('');root.innerHTML=`<h2>ออกแบบชีวิต</h2>${datebar()}<div class="planner51"><div class="kindgrid"><button id="day49">☀ งานเช้า</button><button id="night49">☾ งานดึก</button><button id="off49">☕ วันหยุด</button><button id="other49">＋ ค้นหาเวลา</button></div>${days.map(r=>`<div class="tile day51"><div class="budgetlabel"><span>${r.k.slice(8)}/${r.k.slice(5,7)} · จอง ${fmt(r.used)}${r.past?' · ผ่าน '+fmt(r.past):''}</span><b>ว่าง ${fmt(r.free)}</b></div><div class="bar51" aria-label="แถบเวลา ${r.k}">${r.runs.map(x=>{let abs=dayBase(r.k)+x.start,free=x.color==='#344354'&&x.name==='ว่าง',event=all.find(a=>a.start<=abs&&a.end>abs),ix=event?future.indexOf(event):-1;return `<button type="button" style="width:${(x.end-x.start)/14.4}%;background:${x.color}" title="${esc(x.name)} ${fmt(x.start)}–${fmt(x.end)}" aria-label="${esc(x.name)} ${fmt(x.start)}–${fmt(x.end)}" ${free?`data-g51="${abs},${dayBase(r.k)+x.end}"`:ix>=0&&event.end>nowMinute()&&x.name!=='ทับซ้อน'?`data-event51="${ix}"`:'disabled'}>${free&&x.end-x.start>=90?'<span>＋</span>':''}</button>`}).join('')}</div><div class="budgetscale"><span>00:00</span><span>06</span><span>12</span><span>18</span><span>24:00</span></div>${r.over?`<small class="budgetover">ทับซ้อน ${fmt(r.over)}</small>`:''}</div>`).join('')}<small>แตะช่วงสีเทาอ่อนเพื่อเพิ่ม · สีเทาเข้มคืออดีต</small><div class="tile direct70"><div class="summary51"><span>เวลาว่าง · แตะเพื่อเพิ่ม</span><b>${gs.length} ช่วง</b></div>${gs.length?gs.map((g,i)=>`<button class="row70" data-free70="${i}"><span class="dot70"></span><span class="info70"><b>${fmt(g.s-dayBase(g.k))} – ${fmt(g.e-dayBase(g.k))}</b><small>${g.k===nowDate()?'วันนี้':g.k===add(nowDate(),1)?'พรุ่งนี้':g.k.slice(8)+'/'+g.k.slice(5,7)} · ว่าง ${fmt(g.e-g.s)} ชม.</small></span><span class="go70">＋ เพิ่ม</span></button>`).join(''):'<small>ไม่มีช่วงว่างที่จัดสรรได้</small>'}</div><div class="tile direct70"><div class="summary51"><span>กิจกรรมที่จัดไว้</span><b>${future.length} รายการ</b></div>${future.length?future.map((a,i)=>`<button class="row70" data-act70="${i}" ${a.end<=nowMinute()?'disabled':''} style="--ac70:${a.c}"><span class="dot70"></span><span class="info70"><b style="color:${a.c}">${esc(a.n)}</b><small>${stamp(a.start)} – ${stamp(a.end)}${a.end<=nowMinute()?' · ผ่านแล้ว':a.start<nowMinute()?' · กำลังทำ':''}</small></span><span class="go70">${a.end<=nowMinute()?'ผ่านแล้ว':a.start<nowMinute()?'จัดการ ›':'แก้ไข ›'}</span></button>`).join(''):'<small>ยังไม่มีกิจกรรม</small>'}</div><div class="msg" id="err49"></div><button class="more51" id="more51">รูปแบบชีวิต / ข้อมูลของฉัน</button></div>`;bindDate();el('day49').onclick=()=>{workMode='day';mode49='work';draw()};el('night49').onclick=()=>{workMode='night';mode49='work';draw()};el('off49').onclick=async()=>{if(date<nowDate()){el('err49').textContent='วันที่ผ่านไปแล้ว';return}c.kind=1;let er=await saveCycle(c);if(er)el('err49').textContent=er;else{cycleDraft=null;draw();el('err49').textContent='✓ บันทึกวันหยุด · ไม่ลบกิจกรรมเดิม'}};el('other49').onclick=quickFinder51;root.querySelectorAll('[data-g51]').forEach(b=>b.onclick=()=>{let [s,e]=b.dataset.g51.split(',').map(Number);quickGap51({s,e,k:new Date(s*60000).toISOString().slice(0,10)})});root.querySelectorAll('[data-event51]').forEach(b=>b.onclick=()=>editAbsolute51(c,future[+b.dataset.event51]));root.querySelectorAll('[data-free70]').forEach(b=>b.onclick=()=>quickGap51(gs[+b.dataset.free70]));root.querySelectorAll('[data-act70]').forEach(b=>b.onclick=()=>{let a=future[+b.dataset.act70];if(a.end<=nowMinute())return;if(a.start<=nowMinute()){active50=a.id;actionReturn71='settings';tab='action';draw();return}editAbsolute51(c,a)});el('more51').onclick=()=>{mode49='more';draw()}}
 function quickPage51(c){let g=picked51;root.innerHTML=`<h2>${g?'เพิ่มในช่วงว่าง':'ค้นหาเวลาว่าง'}</h2><small>${g?stamp(g.s)+' – '+stamp(g.e):date+' · เลือกช่วงที่ทำได้'}</small><div class="tile"><label>กิจกรรม<select class="select51" id="cat51">${library51.map((a,i)=>`<option style="color:${color74({i:a[1],n:a[0]})}" value="${i}" ${i===category51?'selected':''}>${a[0]}</option>`).join('')}</select></label><label id="custom74" style="display:none">หมวดสถิติ / สี<select id="group74">${choices74(customGroup74)}</select></label><small id="match74"></small><input id="name51" value="${esc(name51)}" placeholder="ชื่อกิจกรรม"></div><div class="tile"><small>ใช้เวลาเท่าไร</small><div class="quick51">${[15,30,60,120,240,480].map(v=>`<button data-d51="${v}" class="${duration51===v?'on':''}">${v<60?v+' นาที':v/60+' ชม.'}</button>`).join('')}</div><div class="line"><small>หรือกำหนดเอง</small>${durationSelect('qdur51',duration51)}</div></div><div class="tile" id="options51"></div><div class="msg" id="qerr51"></div><button id="qsave51" class="primary">บันทึกกิจกรรม</button><button id="qback51">กลับ</button>`;
- const update=()=>{let custom=category51===library51.length-1,g74=custom?customGroup74:group74({i:library51[category51][1],n:library51[category51][0]}),col=defs74[g74][1];el('custom74').style.display=custom?'block':'none';el('match74').textContent='● หมวดสถิติ: '+defs74[g74][0];for(let id of ['match74','cat51','name51','group74'])el(id).style.color=col;let dur=duration51,choices=[];if(g){let lo=Math.max(g.s,nowMinute()),hi=Math.min(g.e-dur,g.startLimit-1);if(dur>0&&hi>=lo){choices=[lo];for(let t=Math.ceil((lo+1)/15)*15;t<=hi;t+=15)choices.push(t);if(hi!==choices.at(-1))choices.push(hi)}}else if(dur>0){let base=dayBase(date),lo=Math.max(base,nowMinute()),last=base+2880,hi=last+1440,cur=lo;let busy=allFor(c).filter(a=>a.end>lo&&a.start<hi).sort((a,b)=>a.start-b.start);for(let a of [...busy,{start:hi,end:hi}]){let end=Math.min(a.start-dur,last-1);if(cur<=end){choices.push(cur);for(let t=Math.ceil((cur+1)/15)*15;t<=end;t+=15)choices.push(t);if(end!==choices.at(-1))choices.push(end)}cur=Math.max(cur,a.end);if(cur>=last)break}choices=[...new Set(choices)].sort((a,b)=>a-b)}if(!choices.includes(start51))start51=choices[0]??null;let html=choices.length?`<small>เลือกเวลาเริ่ม</small><select id="qstart51" class="select51">${choices.map(t=>`<option value="${t}" ${t===start51?'selected':''}>${stamp(t)} – ${stamp(t+dur)}</option>`).join('')}</select><div class="line"><small>สิ้นสุด</small><b class="quicktitle51">${stamp(start51+dur)}</b></div>`:'<small>ไม่มีช่วงว่างพอ · ลดระยะเวลาหรือเลือกวันอื่น</small>';el('options51').innerHTML=html;if(el('qstart51'))el('qstart51').onchange=()=>{start51=+el('qstart51').value;update()};let d=structuredClone(c),err='';if(start51===null||!name51.trim()||dur<=0||dur>1440)err='ระบุชื่อ ระยะเวลา และช่วงว่าง';else{let idx=library51[category51][1];d.items.push({n:name51.trim(),i:idx,group74:g74,offset:start51-dayBase(c.date),v:dur,locked:false});err=d.items.length>12?'ครบ 12 กิจกรรมในแผนนี้แล้ว':fixedErr(d);if(g&&(start51<g.s||start51+dur>g.e))err='เกินช่วงว่างที่เลือก'}el('qerr51').textContent=err;el('qsave51').disabled=!!err;return d};el('group74').onchange=()=>{customGroup74=+el('group74').value;update()};el('cat51').onchange=()=>{category51=+el('cat51').value;name51=category51===library51.length-1?'':library51[category51][0];duration51=library51[category51][2];el('name51').value=name51;el('qdur51h').value=Math.floor(duration51/60);el('qdur51m').value=duration51%60;update()};el('name51').oninput=()=>{name51=el('name51').value;update()};root.querySelectorAll('[data-d51]').forEach(b=>b.onclick=()=>{duration51=+b.dataset.d51;el('qdur51h').value=Math.floor(duration51/60);el('qdur51m').value=duration51%60;root.querySelectorAll('[data-d51]').forEach(x=>x.classList.toggle('on',x===b));update()});for(let id of ['qdur51h','qdur51m'])el(id).onchange=()=>{duration51=+el('qdur51h').value*60+ +el('qdur51m').value;root.querySelectorAll('[data-d51]').forEach(x=>x.classList.toggle('on',+x.dataset.d51===duration51));update()};el('qsave51').onclick=async()=>{let d=update();if(el('qsave51').disabled)return;let er=await saveCycle(d);if(er){el('qerr51').textContent=er;return}cycleDraft=null;mode49='main';draw();el('err49').textContent='✓ บันทึกกิจกรรมแล้ว'};el('qback51').onclick=()=>{mode49='main';draw()};update()}
+ const update=()=>{let custom=category51===library51.length-1,g74=custom?customGroup74:group74({i:library51[category51][1],n:library51[category51][0]}),col=defs74[g74][1];el('custom74').style.display=custom?'block':'none';el('match74').textContent='● หมวดสถิติ: '+defs74[g74][0];for(let id of ['match74','cat51','name51','group74'])el(id).style.color=col;let dur=duration51,choices=[];if(g){let lo=Math.max(g.s,nowMinute()),hi=Math.min(g.e-dur,g.startLimit-1);if(dur>0&&hi>=lo){choices=[lo];for(let t=Math.ceil((lo+1)/15)*15;t<=hi;t+=15)choices.push(t);if(hi!==choices.at(-1))choices.push(hi)}}else if(dur>0){for(let d=0;d<3;d++){for(const b of gaps(c,add(date,d))){const lo=b.s,hi=b.e-dur;if(lo>hi)continue;choices.push(lo);for(let t=Math.ceil((lo+1)/15)*15;t<=hi;t+=15)choices.push(t);if(hi!==choices.at(-1))choices.push(hi)}}}if(!choices.includes(start51))start51=choices[0]??null;let html=choices.length?`<small>เลือกเวลาเริ่ม</small><select id="qstart51" class="select51">${choices.map(t=>`<option value="${t}" ${t===start51?'selected':''}>${stamp(t)} – ${stamp(t+dur)}</option>`).join('')}</select><div class="line"><small>สิ้นสุด</small><b class="quicktitle51">${stamp(start51+dur)}</b></div>`:'<small>ไม่มีช่วงว่างพอ · ลดระยะเวลาหรือเลือกวันอื่น</small>';el('options51').innerHTML=html;if(el('qstart51'))el('qstart51').onchange=()=>{start51=+el('qstart51').value;update()};let d=structuredClone(c),err='';if(start51===null||!name51.trim()||dur<=0||dur>1440)err='ระบุชื่อ ระยะเวลา และช่วงว่าง';else{let idx=library51[category51][1];d.items.push({n:name51.trim(),i:idx,group74:g74,offset:start51-dayBase(c.date),v:dur,locked:false});err=d.items.length>12?'ครบ 12 กิจกรรมในแผนนี้แล้ว':fixedErr(d);if(g&&(start51<g.s||start51+dur>g.e))err='เกินช่วงว่างที่เลือก';if(start51+dur>np93LastMinute(start51))err='ช่วงว่างจบที่เที่ยงคืน'}el('qerr51').textContent=err;el('qsave51').disabled=!!err;return d};el('group74').onchange=()=>{customGroup74=+el('group74').value;update()};el('cat51').onchange=()=>{category51=+el('cat51').value;name51=category51===library51.length-1?'':library51[category51][0];duration51=library51[category51][2];el('name51').value=name51;el('qdur51h').value=Math.floor(duration51/60);el('qdur51m').value=duration51%60;update()};el('name51').oninput=()=>{name51=el('name51').value;update()};root.querySelectorAll('[data-d51]').forEach(b=>b.onclick=()=>{duration51=+b.dataset.d51;el('qdur51h').value=Math.floor(duration51/60);el('qdur51m').value=duration51%60;root.querySelectorAll('[data-d51]').forEach(x=>x.classList.toggle('on',x===b));update()});for(let id of ['qdur51h','qdur51m'])el(id).onchange=()=>{duration51=+el('qdur51h').value*60+ +el('qdur51m').value;root.querySelectorAll('[data-d51]').forEach(x=>x.classList.toggle('on',+x.dataset.d51===duration51));update()};el('qsave51').onclick=async()=>{let d=update();if(el('qsave51').disabled)return;let er=await saveCycle(d);if(er){el('qerr51').textContent=er;return}cycleDraft=null;mode49='main';draw();el('err49').textContent='✓ บันทึกกิจกรรมแล้ว'};el('qback51').onclick=()=>{mode49='main';draw()};update()}
 function frequent54(){let m=new Map;for(let c of Object.values(cycles)){for(let a of cycleEvents(c)){if(a.end>nowMinute())continue;let k=JSON.stringify([a.i,a.n]),v=m.get(k)||{i:a.i,n:a.n,count:0,v:0};v.count++;v.v+=a.end-a.start;m.set(k,v)}}return [...m.values()].sort((a,b)=>b.count-a.count||a.n.localeCompare(b.n)).slice(0,5).map(a=>({...a,v:Math.round(a.v/a.count)}))}
 function backupCheck54(x){
  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v),dateOK=calendarDate85,tm=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v),num=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
