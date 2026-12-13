@@ -41,6 +41,11 @@ label,.back,summary{display:block;min-height:44px;align-content:center}
 .example{font-size:.95rem}
 #copy-status{min-height:1.6em;margin:0;padding:0;font-size:.85rem}
 summary{cursor:pointer;font-weight:700}
+.ai-prompt{margin:13px 0 16px;padding-bottom:12px;border-bottom:1px solid #315265}
+.ai-prompt .action{margin-top:6px}
+.ai-prompt summary{color:#bfd1da;font-size:.9rem}
+.ai-prompt textarea{display:block;width:100%;font:inherit;font-size:1rem;line-height:1.45;background:#0a1c27;color:#effaff;border:1px solid #44616d;border-radius:10px;padding:10px 12px;resize:vertical;overflow-wrap:anywhere}
+#prompt-status{min-height:1.45em;margin:0;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -54,6 +59,22 @@ summary{cursor:pointer;font-weight:700}
  <section class="panel" aria-labelledby="share-guide">
   <h2 id="share-guide">ให้ AI ช่วยวางแผนเวลา</h2>
   <p>ส่งคู่มือนี้ให้ AI ที่เปิดลิงก์ได้ แล้วบอกแค่ช่วงที่ไม่ว่าง กิจกรรมที่อยากทำ และเวลาที่ต้องใช้ ให้ AI เสนอเวลา แล้วคุณเลือกและกดบันทึกในน้อยพอเอง ไม่ต้องส่งรหัสผ่านหรือตารางทั้งวัน</p>
+  <div class="ai-prompt">
+   <button class="action" id="copy-prompt" type="button" hidden>คัดลอกข้อความถาม AI</button>
+   <p id="prompt-status" class="muted" aria-live="polite"></p>
+   <details id="prompt-preview">
+    <summary>ดูข้อความพร้อมส่งให้ AI</summary>
+    <textarea id="prompt-text" aria-label="ข้อความพร้อมส่งให้ AI" readonly spellcheck="false" rows="8">ช่วยฉันวางตารางพรุ่งนี้สำหรับ «น้อยพอ (Noipor)» เว็บแอปจัดตารางด้วยหน้าปัด 24 ชั่วโมง
+
+1. ถามก่อนว่าพรุ่งนี้ฉันไม่ว่างช่วงไหน อยากทำอะไร และแต่ละอย่างใช้เวลากี่นาที ถามเฉพาะที่จำเป็น ไม่ต้องขอรหัสผ่านหรือให้ส่งตารางทั้งวัน
+2. ช่วยเลือกเวลาว่างให้ แล้วเสนอชื่อกิจกรรมและเวลาเริ่ม–จบแบบ HH:MM ที่ไม่ชนคิวเดิมและไม่ข้ามเที่ยงคืน ถ้าข้อมูลไม่พอให้ถามก่อน
+3. ฉันจะบันทึกเอง ไม่ต้องเข้าถึงหรือแก้ตารางให้ฉัน บอกวิธีกดสั้น ๆ: เปิดน้อยพอ → ตั้งค่า → ใช้ลูกศรเลือกวันพรุ่งนี้ → แตะช่วงใน «เวลาว่าง · แตะเพื่อเพิ่ม» หรือกด «ค้นหาเวลา» → เลือกกิจกรรมและเวลา → กด «บันทึกกิจกรรม»
+
+เปิดเว็บแอป: https://jilapot-cloud.github.io/vita365/
+คู่มือ: https://jilapot-cloud.github.io/vita365/connect-ai/
+ถ้าเปิดลิงก์ไม่ได้ ใช้ขั้นตอนข้างบนได้เลย</textarea>
+   </details>
+  </div>
   <label for="share-address">ลิงก์คู่มือสำหรับส่งให้ AI</label>
   <input id="share-address" type="url" readonly spellcheck="false" autocomplete="off" value="https://jilapot-cloud.github.io/vita365/connect-ai/">
   <button class="action" id="copy-address" type="button">คัดลอกลิงก์ให้ AI</button>
@@ -87,7 +108,7 @@ summary{cursor:pointer;font-weight:700}
   </div>
   <div class="question">
    <h3>ถ้า AI เปิดลิงก์คู่มือไม่ได้ล่ะ?</h3>
-   <p>บอก AI ว่าช่วงไหนไม่ว่างและอยากทำอะไรเพิ่ม ให้ AI ช่วยเสนอเวลา แล้วใช้ขั้นตอนบนหน้านี้บันทึกลงน้อยพอเอง</p>
+   <p>ใช้ปุ่ม <b>คัดลอกข้อความถาม AI</b> แล้ววางในแชต ข้อความมีทั้งโจทย์และขั้นตอนบันทึก จึงใช้ได้แม้ AI เปิดลิงก์ไม่ได้</p>
   </div>
  </section>
  <details class="panel">
@@ -113,6 +134,22 @@ document.getElementById('copy-address').addEventListener('click',async()=>{
   message.textContent='เลือกคัดลอกลิงก์จากช่องด้านบนได้เลย';
  }
 });
+const promptButton=document.getElementById('copy-prompt');
+const promptText=document.getElementById('prompt-text');
+const promptPreview=document.getElementById('prompt-preview');
+const promptStatus=document.getElementById('prompt-status');
+promptButton.addEventListener('click',async()=>{
+ try{
+  await navigator.clipboard.writeText(promptText.value);
+  promptStatus.textContent='คัดลอกแล้ว เปิดแชต AI แล้ววางข้อความได้เลย';
+ }catch{
+  promptPreview.open=true;
+  promptText.focus();
+  promptText.select();
+  promptStatus.textContent='แตะค้างที่ข้อความเพื่อคัดลอก แล้วนำไปวางในแชต AI';
+ }
+});
+promptButton.hidden=false;
 </script>
 </body>
 </html>
