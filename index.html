@@ -181,7 +181,7 @@ html,body{background:#030b13;color:#eafaff;color-scheme:dark}#life31{background:
 #np93FreeDialog button:disabled{opacity:.56}
 #np95SaveNotice{position:fixed;z-index:110;top:calc(env(safe-area-inset-top, 0px) + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(400px,calc(100vw - 28px));box-sizing:border-box;padding:10px 15px;border:1px solid #51e2af;border-radius:12px;background:#10302f;color:#e9fff4;box-shadow:0 4px 18px #0008;font-size:14px;line-height:1.45;pointer-events:none;overflow-wrap:anywhere}
 #np95SaveNotice:empty{opacity:0;padding:0;border:0}
-</style></head><body><div id="np95SaveNotice" role="status" aria-live="polite" aria-atomic="true"></div><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R097</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
+</style></head><body><div id="np95SaveNotice" role="status" aria-live="polite" aria-atomic="true"></div><script>const key='vita365-r046-cycle';let store={roster:{},health:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.roster&&x.health)store=x}catch(e){}let storageOK=true;try{let probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch(e){storageOK=false}function persist(){try{localStorage.setItem(key,JSON.stringify(store));storageOK=true;return true}catch(e){storageOK=false;alert('บันทึกถาวรไม่ได้ · กรุณาสำรองข้อมูลก่อนปิด');return false}} if(!store.lifeStartedAt){store.lifeStartedAt=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}} </script><div id="life31"><div class="head"><div><div class="brand"><span style="letter-spacing:0">น้อย<span style="color:#51e2cf">พอ</span></span> <small>R098</small></div></div><button id="lToday">วันนี้</button></div><div id="lPage" class="page"></div><div class="tabs" id="lTabs"></div></div><script>
 (()=>{const el=id=>document.getElementById(id), root=el('lPage'), localDay=d=>usesRemoteSchedule()?bangkokDay(d):[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'), nowDate=()=>localDay(new Date()), add=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*86400000).toISOString().slice(0,10), minute=x=>{let [h,m]=x.split(':').map(Number);return h*60+m}, fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), colors=['#38bdf8','#51e2af','#f59e42','#f59e42','#e7b858','#f08b9a','#e88c55','#e78ae9','#7b9ef9','#c6dc69','#ff796c','#24c7c9'], labels=['ทำงาน','นอน','เดินทางไป','เดินทางกลับ','กิจวัตร','ดูแลตัวเอง','ธุระ','กิจกรรม 1','กิจกรรม 2','กิจกรรม 3','กิจกรรม 4','กิจกรรม 5'], starts=['09:00','23:00','08:00','17:00','07:00','18:00','19:00','20:00','20:30','21:00','21:30','22:00'], ends=['17:00','07:00','09:00','18:00','08:00','19:00','20:00','20:30','21:00','21:30','22:00','22:30'];let data=store.life31||{},repeat=store.lifeRepeat36||null,date=nowDate(),tab='watch',page=0,edit=-1,period=7,draft=null;let cycles=store.cycles46||{},cycleDraft=null,cycleEdit=-1;
 let scheduleLink=null,linkedView=false,linkVersion=null,linkPending=false,connectedActual=[],connectedCalendarNotes=[];
 try{linkPending=localStorage.getItem('vita365-connected-r086')==='linked'}catch{}
@@ -722,7 +722,7 @@ function timeline(k,n){
  return seq;
 }
 const dayTypes=[["ทำงาน","#38bdf8","◈"],["วันหยุด","#41e0aa","☕"],["วันกิจกรรม","#e7b858","✦"],["ป่วย","#f08b9a","✚"]];let kinds=store.dayTypes||{};const np89Months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-let np89Edit=null,np89Timer=0,np89Month='',np89Index=0,np89Paused=false;
+let np89Edit=null,np89Timer=0,np89Month='',np89Index=0,np89Paused=false,np98LastDay=null;
 const np89NotesKey='noiporCalendarNotesV1';
 function np89Short(k){return +k.slice(8)+' '+np89Months[+k.slice(5,7)-1]}
 function np89List(obj,k){
@@ -750,14 +750,29 @@ function np89MonthEvents(month){
  for(const list of all.values())list.sort((a,b)=>(a.time??1440)-(b.time??1440));
  return all;
 }
+function np98Upcoming(events,today){
+ return [...events].filter(([day])=>day>=today).sort(([a],[b])=>a.localeCompare(b)).flatMap(([,rows])=>rows);
+}
+function np98TickerMarkup(month,today,rows){
+ return rows.length?`<button class="np89-ticker" id="np89Ticker" type="button"><span class="np89-ticklabel">${month===today.slice(0,7)?'เดือนนี้':'นัดเดือน '+Number(month.slice(5))}</span><span class="np89-slide"></span></button>`:'';
+}
+function np98RefreshTicker(){
+ if(tab!=='cal')return;
+ const today=nowDate();
+ if(today===np98LastDay)return;
+ np98LastDay=today;
+ const month=date.slice(0,7),rows=np98Upcoming(np89MonthEvents(month),today);
+ el('np89Ticker')?.remove();
+ root.querySelector('.np89-title')?.insertAdjacentHTML('beforeend',np98TickerMarkup(month,today,rows));
+ np89Ticker(month+'|'+today,rows);
+}
 function np89Ticker(mark,rows){
  clearTimeout(np89Timer);
  const button=el('np89Ticker');
  if(!button||!rows.length)return;
  if(np89Month!==mark){
   np89Month=mark;np89Paused=false;
-  np89Index=rows.findIndex(r=>r.day>=localDay(new Date()));
-  if(np89Index<0)np89Index=0;
+  np89Index=0;
  }
  np89Index%=rows.length;
  const slot=button.querySelector('.np89-slide');
@@ -943,11 +958,12 @@ function np91ShowWork(day,windows){
 }
 
 function calendar(){let y=+date.slice(0,4),mo=+date.slice(5,7),first=date.slice(0,7)+'-01',num=new Date(y,mo,0).getDate(),off=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;
- const month=first.slice(0,7), events=np89MonthEvents(month), list=[...events].sort(([a],[b])=>a.localeCompare(b)).flatMap(([,rows])=>rows);
+ const month=first.slice(0,7),today=nowDate(),events=np89MonthEvents(month),list=np98Upcoming(events,today);
+ np98LastDay=today;
  const work=np91WorkWindows(date);
- const ticker=list.length?`<button class="np89-ticker" id="np89Ticker" type="button"><span class="np89-ticklabel">${month===localDay(new Date()).slice(0,7)?'เดือนนี้':'นัดเดือน '+mo}</span><span class="np89-slide"></span></button>`:'';
+ const ticker=np98TickerMarkup(month,today,list);
  root.innerHTML=`<h2 class="np89-title">ปฏิทินชีวิต${ticker}</h2><div class="line"><button id="prevM">‹</button><b>${date.slice(0,7)}</b><button id="nextM">›</button></div><div class="cal">${['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:num},(_,i)=>{let k=first.slice(0,8)+String(i+1).padStart(2,'0'),count=events.get(k)?.length??0;
- return `<button data-date="${k}" class="${k===date?'sel':''}" aria-label="${np89Short(k)} · ${dayTypes[kinds[k]]?.[0]||'ยังไม่ระบุ'}${count?' · นัดหรือวันสำคัญ '+count+' รายการ':''}">${i+1}<br><span style="color:${dayTypes[kinds[k]]?.[1]||'#344354'}" aria-hidden="true">●</span>${count?`<span class="np89-count" aria-hidden="true">${count}</span>`:''}</button>`}).join('')}</div><div class="tile line np91-date-row"><b>${date}</b><small class="np91-day-info">${work.length?`<span class="np91-work-time" title="เวลางานที่บันทึกไว้">${np91Range(work[0])}</span>${work.length>1?`<button id="np91MoreWork" class="np91-more" type="button" aria-label="ดูเวลางานทั้งหมด ${work.length} ช่วง">+${work.length-1}</button>`:''}`:''}<span class="np91-kind-label">${dayTypes[kinds[date]]?.[0]||'ยังไม่ระบุ'}</span></small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><div class="np90-calactions"><button type="button" id="editD" class="timeAction52 np90-plan">จัดกิจกรรม</button><button type="button" id="np90AddCalendar" class="primary timeAction52">＋ นัด / วันสำคัญ</button></div><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};np89Ticker(month,list);
+ return `<button data-date="${k}" class="${k===date?'sel':''}" aria-label="${np89Short(k)} · ${dayTypes[kinds[k]]?.[0]||'ยังไม่ระบุ'}${count?' · นัดหรือวันสำคัญ '+count+' รายการ':''}">${i+1}<br><span style="color:${dayTypes[kinds[k]]?.[1]||'#344354'}" aria-hidden="true">●</span>${count?`<span class="np89-count" aria-hidden="true">${count}</span>`:''}</button>`}).join('')}</div><div class="tile line np91-date-row"><b>${date}</b><small class="np91-day-info">${work.length?`<span class="np91-work-time" title="เวลางานที่บันทึกไว้">${np91Range(work[0])}</span>${work.length>1?`<button id="np91MoreWork" class="np91-more" type="button" aria-label="ดูเวลางานทั้งหมด ${work.length} ช่วง">+${work.length-1}</button>`:''}`:''}<span class="np91-kind-label">${dayTypes[kinds[date]]?.[0]||'ยังไม่ระบุ'}</span></small></div><div class="kindgrid">${dayTypes.map(([n,c,i],j)=>`<button data-kind="${j}" style="color:${c};${kinds[date]===j?`border-color:${c}`:""}"><b>${i}</b>${n}</button>`).join('')}</div><div class="np90-calactions"><button type="button" id="editD" class="timeAction52 np90-plan">จัดกิจกรรม</button><button type="button" id="np90AddCalendar" class="primary timeAction52">＋ นัด / วันสำคัญ</button></div><div class="calSecondary52"><button id="clearKind">ล้างประเภท</button><button id="watchD">ดูหน้าปัด</button></div>`;for(let [id,n] of [['prevM',-1],['nextM',1]])el(id).onclick=()=>{let d=new Date(Date.UTC(y,mo-1+n,1));date=d.toISOString().slice(0,10);draw()};np89Ticker(month+'|'+today,list);
  if(el('np91MoreWork'))el('np91MoreWork').onclick=()=>np91ShowWork(date,work);
  root.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{const scroll=root.scrollTop;date=b.dataset.date;draw();root.scrollTop=scroll;np89PopupShow(date,events.get(date))});
  async function setDayKind(kind){
@@ -1121,4 +1137,4 @@ function draw(){if(tab!=='cal')clearTimeout(np89Timer);if(tab!=='settings')np89E
   }
  }
  if(!root.querySelector('.walkReport78'))root.insertAdjacentHTML('beforeend',walkReport78());
-}}el('lToday').onclick=()=>{date=nowDate();tab='watch';edit=-1;cycleDraft=null;cycleEdit=-1;draw()};runAppleShortcut86();draw();hydrateScheduleLink();window.addEventListener('hashchange',()=>{if(runAppleShortcut86())draw()});wxFetch58();walkStart82();let lastToday=nowDate();setInterval(()=>{let today=nowDate();if(tab==='watch'&&date===lastToday&&today!==lastToday)date=today;lastToday=today;if(tab==='watch'&&Date.now()>scrollHold69)watch()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){let today=nowDate();if(tab==='watch'&&date===lastToday)date=today;lastToday=today;if(tab==='watch')watch()}})})();</script><script src="firebase-config.js"></script><script src="cloud.js"></script><script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('./sw.js').catch(console.warn);</script></body></html>
+}}el('lToday').onclick=()=>{date=nowDate();tab='watch';edit=-1;cycleDraft=null;cycleEdit=-1;draw()};runAppleShortcut86();draw();hydrateScheduleLink();window.addEventListener('hashchange',()=>{if(runAppleShortcut86())draw()});wxFetch58();walkStart82();let lastToday=nowDate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)np98RefreshTicker()});window.addEventListener('pageshow',np98RefreshTicker);setInterval(()=>{let today=nowDate();if(tab==='cal')np98RefreshTicker();if(tab==='watch'&&date===lastToday&&today!==lastToday)date=today;lastToday=today;if(tab==='watch'&&Date.now()>scrollHold69)watch()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){let today=nowDate();if(tab==='watch'&&date===lastToday)date=today;lastToday=today;if(tab==='watch')watch()}})})();</script><script src="firebase-config.js"></script><script src="cloud.js"></script><script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('./sw.js').catch(console.warn);</script></body></html>
