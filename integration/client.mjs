@@ -56,10 +56,26 @@ function download(snapshot,name){
  link.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
  link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
+export function validCalendarNotes(rows){
+ if(rows===undefined)return [];
+ if(!Array.isArray(rows)||rows.length>1000)throw Error('รูปแบบวันสำคัญไม่ถูกต้อง');
+ const ids=new Set();
+ return rows.map(n=>{
+  if(!n||typeof n.id!=='string'||!/^[a-f0-9-]{36}$/i.test(n.id)||ids.has(n.id)||
+     typeof n.name!=='string'||!n.name.trim()||n.name.length>95||
+     typeof n.date!=='string'||!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(n.date))
+   throw Error('รูปแบบวันสำคัญไม่ถูกต้อง');
+  const ms=Date.parse(n.date+'T00:00:00Z');
+  if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,10)!==n.date)
+   throw Error('วันที่วันสำคัญไม่ถูกต้อง');
+  ids.add(n.id);
+  return {id:n.id,date:n.date,name:n.name.trim().normalize('NFC')};
+ });
+}
 export function connection(callback){
  let record=null,data=null,status='ยังไม่ได้เชื่อมตาราง',mode='local',pending=null,inflight=null,failedOperation=null,commandUrl=null;
  const repaint=()=>callback({mode,status,version:data?.version,
-   cycles:data&&projectCycles(data.snapshot),dayTypes:data?.snapshot.dayTypes,actual:data?.snapshot.actual??[],commandUrl:mode==='linked'?commandUrl:null});
+   cycles:data&&projectCycles(data.snapshot),dayTypes:data?.snapshot.dayTypes,actual:data?.snapshot.actual??[],calendarNotes:mode==='linked'||mode==='offline'?validCalendarNotes(data?.calendarNotes):[],commandUrl:mode==='linked'?commandUrl:null});
  async function send(input){
   if(!record||!config()||record.relay!==config().relay||record.site!==config().site)throw Error('ปลายทางเปลี่ยน · กรุณาถอนการเชื่อมในเครื่องก่อนตั้งใหม่');
   const envelope=await signDevice(record,JSON.stringify(input));
@@ -75,6 +91,7 @@ export function connection(callback){
   if(!response.ok)throw Object.assign(Error(result.message||'ยังบันทึกไม่สำเร็จ'),{status:response.status});
   if(!Number.isSafeInteger(result.version))throw Error('ยังยืนยันผลไม่ได้');
   result.snapshot=checkSchedule(result.snapshot);
+  result.calendarNotes=validCalendarNotes(result.calendarNotes);
   return result;
  }
  async function accept(result){
